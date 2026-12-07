@@ -336,7 +336,13 @@ class VoiceListener(QThread):
             self._run_online()
 
     def _run_offline(self):
-        """Ctrl+Shift+V: Vosk local do severino-voice, sem Google/Sphinx."""
+        """Ctrl+Shift+V: ditado local, sem Google/Sphinx.
+
+        Rota (dez/2026): ``offline_dictation.dictate`` -> ``wake_word.dictate``,
+        que usa faster-whisper quando ``SEVERINO_STT_ENGINE=faster-whisper``
+        e Vosk nos demais casos (padrão). Silero VAD é usado no gravador
+        quando ``SEVERINO_VAD_ENGINE=silero`` (ver wake_word/vad.py).
+        """
         from .offline_dictation import dictate, is_available
 
         if not is_available():
@@ -446,6 +452,31 @@ _BRIEFING = (
     "resumo da manhã", "cena matinal", "abrir cena", "ligar cena",
 )
 
+# Fechar o painel expandido (dez/2026, camada voice-first): "fecha o painel",
+# "fecha", "sair do painel", "voltar" — antes do overlay, porque "fecha o
+# painel do clima" contém "clima" e cairia no intent errado.
+_CLOSE_OVERLAY = (
+    "fechar painel", "fecha o painel", "fechar overlay", "fecha o overlay",
+    "fechar o painel", "sair do painel", "fecha", "fechar", "voltar",
+)
+# Focar o globo num lugar (dez/2026): "mostra no globo onde fica X",
+# "foca no globo na notícia", "globo no clima de Petrópolis".
+_GLOBE_FOCUS = (
+    "foca no globo", "mostra no globo", "globo na noticia", "globo no clima",
+    "globo na notícia", "onde fica", "onde esta", "onde está", "mostra onde",
+    "aponta o globo", "globo para",
+)
+# Painéis da mesa tática por voz (dez/2026): cada um dos 6 widgets tem
+# comando de abrir/expandir — "expande o clima", "abre o painel da bolsa".
+_PANELS = (
+    (("mapa", "globo", "holo globe"), "globo", 0),
+    (("clima", "tempo", "chuva", "radar"), "clima", 0),
+    (("briefing", "tarefas", "lista"), "clima", 0),
+    (("bolsa", "leis", "tradingview", "ibov"), "mercado", 0),
+    (("the news", "noticias", "notícias", "manchete"), "mercado", 1),
+    (("monitor", "processos", "midia", "mídia", "streaming"), "monitor", 0),
+    (("mensagens", "gmail", "proton", "whatsapp"), "mensagens", 0),
+)
 # "modo comando"/"aba comando" pertencem à ativação da estação (_STATION_START)
 # e não aparecem aqui: uma única interpretação por frase.
 _MODES = (
@@ -508,6 +539,19 @@ def classify_intent(text):
 
     if any(norm(word) in value for word in _REFRESH):
         return "refresh", {}
+
+    # Camada voice-first (dez/2026): fechar painel e focar o globo vêm
+    # antes dos intents genéricos, porque "fecha o painel do clima"
+    # contém "clima" e "mostra no globo a notícia" contém "notícia".
+    if any(norm(word) in value for word in _CLOSE_OVERLAY):
+        return "close_overlay", {}
+    if any(norm(hint) in value for hint in _GLOBE_FOCUS):
+        return "globe_focus", {"subject": original}
+    # Painéis da mesa tática: "expande o clima", "abre o painel da bolsa".
+    if any(norm(verb) in value for verb in _OPEN_VERBS):
+        for keys, kind, tab in _PANELS:
+            if any(norm(key) in value for key in keys):
+                return "overlay", {"kind": kind, "tab": tab}
 
     for hints, tab in _MODES:
         if any(norm(hint) in value for hint in hints):
@@ -745,6 +789,29 @@ class CommandWorker(QThread):
                 result = self._result(
                     "screen", narration, "LEITURA DA TELA", narration,
                     spoken="Tela descrita no painel, chefia.", quip=QUIPS["screen"])
+            elif intent == "close_overlay":
+                result = self._result(
+                    "close_overlay", "Painel fechado. Voltando à mesa tática.",
+                    "OVERLAY · FECHADO", "HoloOverlay fechado; globo em repouso.",
+                    spoken="Painel fechado.", quip=QUIPS["overlay"],
+                    overlay={"kind": "", "tab": 0, "close": True})
+            elif intent == "globe_focus":
+                # Foca o globo no lugar da notícia/clima: o HUD usa
+                # ``place`` para fly_to() e ``focus`` para abrir o overlay
+                # do globo (ver hud_window.py / holo_globe.py).
+                place = geo_resolver.resolve_for_config(text, self.config)
+                if not place:
+                    place = geo_resolver.resolve_for_config(
+                        " ".join(str(item.get("title", "")) for item in
+                                 (self.context.get("news") or {}).get("items", [])[:2]),
+                        self.config)
+                narration = ("Globo focado em %s." % place.get("name", "Petrópolis")
+                             if place else "Globo em repouso, em Petrópolis.")
+                result = self._result(
+                    "globe_focus", narration, "GLOBO · FOCO", narration,
+                    spoken=narration, quip=QUIPS["overlay"], place=place,
+                    overlay={"kind": "globo", "tab": 0, "title": "HOLO GLOBE 2.5D"},
+                    focus=place)
             elif intent == "overlay":
                 kind, tab = payload["kind"], payload["tab"]
                 titles = {
@@ -919,7 +986,14 @@ class TtsWorker(QThread):
 
     # -- Único motor -----------------------------------------------------
     def _synth(self, phrase, path):
-        """POST /speak no severino-voice: a mesma voz clonada, sempre."""
+        """POST /speak no severino-voice: a mesma voz clonada, sempre.
+
+        Fallback (dez/2026): se o XTTS falhar no servidor, o severino-voice
+        responde com Kokoro-82M (voz pronta pt-BR, Apache-2.0) quando
+        ``SEVERINO_TTS_FALLBACK=kokoro`` — o header
+        ``X-Severino-Tts-Engine`` diz qual motor falou. A HUD não troca
+        de voz por conta própria.
+        """
         base = str(self.config.get("voice.tts_url", "http://127.0.0.1:8001") or "").rstrip("/")
         if not base:
             raise RuntimeError("voice.tts_url vazio")
