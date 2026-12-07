@@ -22,7 +22,7 @@ class TelemetryBar(QWidget):
     def __init__(self, network_max=10.0, parent=None, ticker_seconds=4):
         super().__init__(parent)
         self.setObjectName("telemetryBar")
-        self.setFixedHeight(84)
+        self.setFixedHeight(96)
         self.setStyleSheet(
             "#telemetryBar { background: rgba(6,11,22,0.82); "
             "border-top: 1px solid #17405A; }"
@@ -36,21 +36,21 @@ class TelemetryBar(QWidget):
         self.g_ram = Gauge("RAM", 100, "%")
         self.g_net = Gauge("REDE", float(network_max), "Mb")
         for gauge in (self.g_cpu, self.g_ram, self.g_net):
-            gauge.setMinimumSize(86, 74)
-            gauge.setMaximumHeight(78)
+            gauge.setMinimumSize(86, 84)
+            gauge.setMaximumHeight(88)
             layout.addWidget(gauge)
 
         self.pulse = PulseGraph(network_max=network_max)
-        self.pulse.setMinimumHeight(66)
+        self.pulse.setMinimumHeight(76)
         layout.addWidget(self.pulse, 1)
 
         # Ticker de status (coluna fina à direita, sem roubar o gráfico).
         self.ticker = QLabel(STATUS_MESSAGES[0], self)
-        self.ticker.setFont(mono(7))
+        self.ticker.setFont(mono(9))
         self.ticker.setStyleSheet("color: %s; background: transparent;" % CYAN)
         self.ticker.setWordWrap(True)
-        self.ticker.setMinimumWidth(170)
-        self.ticker.setMaximumWidth(220)
+        self.ticker.setMinimumWidth(230)
+        self.ticker.setMaximumWidth(300)
         layout.addWidget(self.ticker)
         self._ticker_index = 0
         self._ticker_timer = QTimer(self)
@@ -81,12 +81,12 @@ class TelemetryBar(QWidget):
         self.pulse.push(sample.get("cpu", 0), sample.get("net_mbps", 0))
 
     def set_compact(self, enabled):
-        self.setFixedHeight(64 if enabled else 84)
-        height = 58 if enabled else 78
+        self.setFixedHeight(72 if enabled else 96)
+        height = 66 if enabled else 88
         for gauge in (self.g_cpu, self.g_ram, self.g_net):
-            gauge.setMinimumHeight(46 if enabled else 74)
+            gauge.setMinimumHeight(54 if enabled else 84)
             gauge.setMaximumHeight(height)
-        self.pulse.setMinimumHeight(52 if enabled else 66)
+        self.pulse.setMinimumHeight(60 if enabled else 76)
 
     def describe(self):
         values = [
