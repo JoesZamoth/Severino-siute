@@ -374,6 +374,34 @@ outras cópias do S.E.V.E.R.I.N.O. são preservadas. As coordenadas do mapa são
 dados geográficos públicos reaproveitados do `SeverinoCommand.cs`, sem acoplar
 código ou estado da versão anterior.
 
+## Camada voice-first (dez/2026) — tudo por voz, opt-in
+
+Nada foi instalado nem testado — instale e teste no PC (ver resumo em
+`~/workspace/severino-melhorias-2026-12-07.md`, fora do repo). As flags
+vivem em `hud/config.json` → `voice.*` (padrões em `app/config.py`).
+
+**Toda ação da HUD tem comando de voz.** Exemplos que agora existem em
+`app/services/voice_assistant.py` (`classify_intent`):
+
+| Fale | Acontece |
+|---|---|
+| “expande o clima”, “abre o painel da bolsa”, “mostra as notícias” | HoloOverlay abre em ~82% no painel certo |
+| “mostra no globo a notícia”, “foca no globo no clima” | Globo voa (`fly_to`) até o lugar da notícia/clima |
+| “fecha o painel”, “voltar” | Overlay fecha, volta à mesa tática |
+| “mostra o clima”, “mostra a notícia”, “mostra a bolsa” | Lê clima/notícia/mercado e fala |
+| “bom dia” / “briefing” | Resumo falado + globo no assunto da manchete |
+| “anota aí pra eu fazer X”, “conclui a tarefa X” | Tarefas |
+| “aumenta o volume”, “pausa a música” | Mídia |
+| “modo dev”, “modo stealth”, “atualiza tudo” | Modos / refresh |
+
+**Motores (mesmos do severino-voice, flags em `voice.*`):** STT
+`vosk` (padrão) ou `faster-whisper` (`stt_model: small`, ~2 GB VRAM —
+em CUDA 11.8 fixe `ctranslate2==3.24.0`); wake `vosk` ou `openwakeword`
+(exige modelo `.onnx` treinado); VAD `rms` ou `silero`; TTS sempre via
+`:8001/speak` — XTTS clonado por padrão, Kokoro-82M como fallback no
+servidor (`tts_fallback: kokoro`, voz `pf_dora`, Apache-2.0). O header
+`X-Severino-Tts-Engine` diz qual motor falou.
+
 ## Fase 3 ativa e próximos passos
 
 Já estão nos cards centrais: **Gmail IMAP** (não lidos + remetente/assunto),
