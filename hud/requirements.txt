@@ -9,6 +9,16 @@ feedparser==6.0.12
 # Voz: STT local no HUD; TTS ÚNICO no severino-voice (XTTS v2 via :8001)
 SpeechRecognition==3.17.0
 PyAudio==0.2.14
+# Camada voice-first (dez/2026, opt-in por config.json: voice.stt_engine,
+# voice.wake_engine, voice.vad_engine). Mesmos motores do severino-voice:
+# faster-whisper p/ ditado preciso, openWakeWord p/ wake always-on,
+# Silero VAD p/ fim de fala. Ver voice/README.md e hud/README.md.
+# ATENÇÃO CUDA 11.8 (GTX 1060): ctranslate2 4.x exige CUDA 12 — fixe 3.24.0.
+faster-whisper>=1.0,<1.2
+ctranslate2==3.24.0
+openwakeword>=0.6,<1
+onnxruntime>=1.16,<2
+silero-vad>=6.0,<7
 comtypes>=1.4.0
 pypiwin32>=223
 # Mobile Companion (PWA Android) — servidor local e QR Code

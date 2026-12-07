@@ -238,6 +238,30 @@ py -3 -m wake_word.dictate --file audio.wav --no-paste
 
 O atalho é registrado por `../../pc-assistant/hotkey.py` (`Ctrl+Alt+D`, configurável por `SEVERINO_DICTATE_HOTKEY`) e o log fica em `cascade/logs/dictate.log`. Limites padrão: 30 s de gravação e 1,5 s de silêncio (`SEVERINO_DICTATE_MAX_SECONDS` / `SEVERINO_DICTATE_SILENCE_TIMEOUT`). Nada é enviado para a nuvem.
 
+## Camada voice-first (dez/2026) — melhores ferramentas, opt-in
+
+Tudo aqui é opt-in por flags no `.env`; sem elas, o comportamento é o
+antigo (Vosk + XTTS). Nada foi instalado nem testado — instale e teste
+no PC (GTX 1060, 6 GB, CUDA 11.8) seguindo os passos do resumo em
+`~/workspace/severino-melhorias-2026-12-07.md` (fora do repo).
+
+| Camada | Escolha | Por quê | Flag |
+|---|---|---|---|
+| STT (ditado/conversa) | faster-whisper `small` | MIT, até 4x mais rápido que o Whisper de referência, mesma precisão, menos VRAM (SYSTRAN). Vosk continua para comandos curtos. | `SEVERINO_STT_ENGINE=faster-whisper`, `SEVERINO_STT_MODEL=small` |
+| Wake word always-on | openWakeWord (ONNX) | Apache-2.0, ~1,3 MB, ~2-3 ms/frame em CPU, <0,5 falsos/hora. **Exige modelo `.onnx` treinado para "ô severino" — não existe pré-treinado pt-BR.** | `SEVERINO_WAKE_ENGINE=openwakeword`, `SEVERINO_WAKE_MODEL=...` |
+| VAD (fim de fala) | Silero VAD | MIT, ~2 MB, <1 ms/chunk em CPU; corta no fim real da frase. | `SEVERINO_VAD_ENGINE=silero` |
+| TTS fallback | Kokoro-82M (`pf_dora`) | Apache-2.0, 82M, pt-BR, rápido em CPU/GPU. Voz pronta — NÃO clona a voz do Severino. | `SEVERINO_TTS_ENGINE=xtts` (padrão), `SEVERINO_TTS_FALLBACK=kokoro` |
+| TTS clonado (comercial) | Qwen3-TTS (futuro) | Apache-2.0, clonagem com 3 s de áudio, streaming. Não implementado aqui — exigiria outro modelo ~1,7 GB. | — |
+
+**CUDA 11.8 (GTX 1060):** fixe `ctranslate2==3.24.0` e
+`faster-whisper<1.2` — o ctranslate2 4.x exige CUDA 12. Em CPU, use
+`SEVERINO_STT_DEVICE=cpu` + `compute int8`. O modelo `small` usa ~2 GB
+de VRAM; com Ollama + XTTS residentes, prefira `tiny`/`base` se a VRAM
+apertar. **Kokoro no Windows precisa do `espeak-ng` instalado** para o
+G2P de pt-BR. **XTTS v2 é CPML (não comercial):** para uso comercial,
+troque o padrão para Kokoro (`SEVERINO_TTS_ENGINE=kokoro`) ou licencie
+outro modelo — trocar só o fallback não resolve.
+
 ## Isolamento (regra do AGENTS.md)
 
 O código do serviço fica em `voice/` e não grava fora dele em tempo de execução. O diretório `../../assets/` é consumido como origem da voz de referência; o WAV normalizado foi substituído ali de forma pontual na Fase 1, com o original preservado em backup (ver seção acima). Nenhuma rota, tela ou tabela do ERP foi alterada.

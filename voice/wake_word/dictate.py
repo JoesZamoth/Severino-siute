@@ -45,7 +45,22 @@ def pcm_from_wav(path: Path) -> bytes:
 
 
 def transcribe_pcm(pcm: bytes) -> str:
-    """Transcreve PCM16 mono 16 kHz com o modelo Vosk local, em blocos."""
+    """Transcreve PCM16 mono 16 kHz com o modelo Vosk local, em blocos.
+
+    Rota nova (dez/2026): se ``SEVERINO_STT_ENGINE=faster-whisper``,
+    tenta primeiro o faster-whisper (``wake_word.stt``) e cai para o
+    Vosk abaixo quando ele falha ou devolve vazio. O padrão continua
+    sendo Vosk — nada muda sem a flag.
+    """
+    if os.getenv("SEVERINO_STT_ENGINE", "vosk").strip().lower() == "faster-whisper":
+        try:
+            from wake_word.stt import transcribe_pcm_routed
+
+            text = transcribe_pcm_routed(pcm)
+            if text:
+                return text
+        except Exception as exc:  # noqa: BLE001 - fallback deliberado
+            LOGGER.warning("STT faster-whisper falhou (%s); usando Vosk.", exc)
     from vosk import KaldiRecognizer, Model
 
     recognizer = KaldiRecognizer(Model(str(model_path())), SAMPLE_RATE)

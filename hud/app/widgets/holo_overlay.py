@@ -89,6 +89,11 @@ VOICE_OVERLAYS = (
     (("processos", "portas", "rede local", "opencode", "monitor local"), "monitor", 0),
     (("protonmail", "gmail", "whatsapp", "mensagens"), "mensagens", 0),
     (("globo", "holo globe", "mapa tático", "mapa tatico"), "globo", 0),
+    # Foco do globo (dez/2026, camada voice-first): "mostra no globo a
+    # notícia", "foca no globo no clima" — abre o globo e voa (fly_to)
+    # até o lugar da notícia/clima, em vez de só abrir o painel.
+    (("foca no globo", "mostra no globo", "globo na noticia", "globo no clima",
+      "globo na notícia", "aponta o globo"), "globo", 0),
 )
 
 
@@ -132,6 +137,28 @@ def kind_for_voice(text):
         if any(slug(key) in value for key in keys):
             return kind, tab
     return None
+
+
+# Tamanho do overlay expandido (dez/2026): ~82% da HUD, lido de
+# ``overlay.open_ratio`` em config.json (padrão 0.82). Clique em qualquer
+# card OU comando de voz ("expande o clima", "abre o painel da bolsa")
+# chamam o mesmo caminho: ``expand_panel(kind, tab, place)`` — o globo,
+# quando há ``place``, recebe ``fly_to()`` para o lugar da notícia/clima.
+OPEN_RATIO_DEFAULT = 0.82
+
+
+def expand_panel(kind, tab=0, place=None):
+    """Contrato de expansão (dez/2026): devolve o que a HUD precisa abrir.
+
+    ``kind``/``tab`` vêm de ``kind_for_card`` (clique) ou de
+    ``kind_for_voice`` (voz); ``place`` é o lugar geocodificado da
+    notícia/clima (``{"name", "lat", "lon"}``) ou None. A HUD usa o
+    retorno para abrir o HoloOverlay em ~82% e, com ``place``, voar o
+    globo até ele. Esta função não abre nada sozinha — ela só deixa o
+    comportamento explícito e testável sem Qt.
+    """
+    return {"kind": kind, "tab": int(tab), "place": place,
+            "open_ratio": OPEN_RATIO_DEFAULT, "expand": True}
 
 
 class CardClickFilter(QObject):

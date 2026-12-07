@@ -180,6 +180,7 @@ DEFAULTS = {
         "enabled": True,
         "weight": 9,
         "focus_on_news": True,
+        "focus_on_weather": True,
         "auto_expand": True,
         "init_delay_ms": 1200,
     },
@@ -196,6 +197,17 @@ DEFAULTS = {
         "enabled": True,
         "language": "pt-BR",
         "stt_engine": "vosk",
+        # Camada voice-first (dez/2026, opt-in): stt_engine vosk|faster-whisper,
+        # stt_model tiny|base|small (small ~2 GB VRAM), wake_engine
+        # vosk|openwakeword (exige modelo .onnx treinado), vad_engine
+        # rms|silero, tts_engine xtts|kokoro, tts_fallback kokoro|none.
+        "stt_model": "small",
+        "wake_engine": "vosk",
+        "wake_threshold": 0.5,
+        "vad_engine": "rms",
+        "tts_engine": "xtts",
+        "tts_fallback": "kokoro",
+        "kokoro_voice": "pf_dora",
         "dictate_max_seconds": 30,
         "dictate_silence_timeout": 1.5,
         "continuous": False,
