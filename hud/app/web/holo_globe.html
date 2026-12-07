@@ -26,6 +26,16 @@
   #hud-card.warn { border-color: #FFAA00; } #hud-card.warn #hud-label { color: #FFAA00; text-shadow: 0 0 10px rgba(255,170,0,.6); }
   #hud-card.crit { border-color: #FF2A55; } #hud-card.crit #hud-label { color: #FF2A55; text-shadow: 0 0 10px rgba(255,42,85,.6); }
   #hud-card.ok { border-color: #00FF88; } #hud-card.ok #hud-label { color: #00FF88; text-shadow: 0 0 10px rgba(0,255,136,.6); }
+  #hud-status { position: absolute; left: 12px; top: 10px; font-size: 9px; letter-spacing: 2px;
+    color: #00F3FF; text-shadow: 0 0 8px rgba(0,243,255,.6); pointer-events: none; }
+  #hud-status b { color: #FF6A00; text-shadow: 0 0 8px rgba(255,106,0,.7); }
+  #listen-ring { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    border: 2px solid rgba(255,106,0,.85); border-radius: 50%;
+    box-shadow: 0 0 24px rgba(255,106,0,.45), inset 0 0 24px rgba(255,106,0,.25);
+    transition: opacity .2s ease; }
+  body.listening #listen-ring { opacity: 1; animation: listenpulse 1.2s ease-out infinite; }
+  body.listening #hud-status .listen-tag { color: #FF6A00; }
+  @keyframes listenpulse { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.04); opacity: .25; } }
   .pin { position: relative; width: 14px; height: 14px; transform: translate(-50%, -50%); }
   .pin i { position: absolute; inset: 4px; border-radius: 50%; background: #00F3FF; box-shadow: 0 0 12px #00F3FF; }
   .pin::after { content: ''; position: absolute; inset: 0; border: 1px solid #00F3FF; border-radius: 50%;
@@ -45,6 +55,8 @@
 <div id="globe"></div>
 <div id="grid"></div>
 <div id="scan"></div>
+<div id="listen-ring"></div>
+<div id="hud-status">S.E.V.E.R.I.N.O. // HOLO GLOBE 2.5D · <b>ONLINE</b> <span class="listen-tag"></span></div>
 <div id="hud-card">
   <div id="hud-tag">// ALVO TÁTICO</div>
   <div id="hud-label">AGUARDANDO COMANDO</div>
@@ -60,6 +72,8 @@
     document.getElementById('hud-label').textContent = 'WEBGL INDISPONÍVEL';
     window.severinoFly = function () {};
     window.severinoReset = function () {};
+    window.severinoTargets = function () {};
+    window.severinoListen = function () {};
     window.severinoStatus = function () { return '{}'; };
     return;
   }
@@ -107,6 +121,35 @@
       return pin;
     });
 
+  // Camada sci-fi (dez/2026): arcos animados Petrópolis -> alvo, na camada
+  // arcs do Globe.gl (arcsData/arcDashAnimateTime, sem lib nova). Se a
+  // versão empacotada não tiver a camada, o try/catch desliga só os arcos
+  // e o globo continua igual — nunca quebra o boot.
+  var HOME = { lat: -22.505, lng: -43.178, label: 'PETRÓPOLIS · BASE' };
+  var arcsOn = false;
+  try {
+    if (typeof globe.arcsData === 'function') {
+      globe.arcsData([])
+        .arcStartLat('startLat').arcStartLng('startLng')
+        .arcEndLat('endLat').arcEndLng('endLng')
+        .arcColor(function () { return ['rgba(0,243,255,0.9)', 'rgba(255,106,0,0.9)']; })
+        .arcAltitudeAutoScale(0.5)
+        .arcDashLength(0.4).arcDashGap(2).arcDashAnimateTime(4000)
+        .arcStroke(0.8).arcsTransitionDuration(1000);
+      arcsOn = true;
+    }
+  } catch (e) { arcsOn = false; }
+
+  function setArcs(targets) {
+    if (!arcsOn) return;
+    var list = (targets || []).map(function (t) {
+      return { startLat: HOME.lat, startLng: HOME.lng,
+               endLat: Number(t.lat) || 0, endLng: Number(t.lng) || 0,
+               label: String(t.label || 'ALVO') };
+    });
+    try { globe.arcsData(list); } catch (e) { /* arcos são enfeite: ignora */ }
+  }
+
   globe.controls().autoRotate = true;
   globe.controls().autoRotateSpeed = 0.32;
   globe.controls().enableDamping = true;
@@ -135,6 +178,7 @@
     hold();
     globe.pointOfView({ lat: lat, lng: lng, altitude: 0.42 }, 1500);
     globe.ringsData([{ lat: lat, lng: lng }]);
+    setArcs([{ lat: lat, lng: lng, label: label }]);
     globe.htmlElementsData([{ lat: lat, lng: lng, label: label, level: level }]);
     var card = document.getElementById('hud-card');
     card.className = 'on ' + level;
@@ -149,6 +193,7 @@
     last = { lat: null, lng: null, label: '', details: '', level: 'info' };
     globe.pointOfView({ lat: -22.505, lng: -43.178, altitude: 1.6 }, 900);
     globe.ringsData([]);
+    setArcs([]);
     globe.htmlElementsData([]);
     var card = document.getElementById('hud-card');
     card.className = '';
@@ -166,6 +211,40 @@
     if (active) resume(); else hold();
   };
   window.severinoStatus = function () { return JSON.stringify(last); };
+
+  // Vários alvos de uma vez (ex.: notícias do dia): pinos + arcos a partir
+  // da base, sem mover a câmera — o fly_to continua sendo o único que gira.
+  window.severinoTargets = function (targets) {
+    var list = Array.isArray(targets) ? targets : [];
+    setArcs(list);
+    globe.ringsData(list.map(function (t) { return { lat: Number(t.lat) || 0, lng: Number(t.lng) || 0 }; }));
+    globe.htmlElementsData(list.map(function (t) {
+      return { lat: Number(t.lat) || 0, lng: Number(t.lng) || 0,
+               label: String(t.label || 'ALVO'), level: String(t.level || 'info') };
+    }));
+    if (list.length) {
+      last = { lat: Number(list[0].lat) || 0, lng: Number(list[0].lng) || 0,
+               label: String(list[0].label || 'ALVOS'), details: list.length + ' alvos no globo',
+               level: 'info' };
+    }
+  };
+  // Anel laranja pulsante enquanto o microfone escuta (Jarvis "ouvindo").
+  window.severinoListen = function (active) {
+    document.body.classList.toggle('listening', !!active);
+    var tag = document.querySelector('#hud-status .listen-tag');
+    if (tag) tag.textContent = active ? '· ● ESCUTANDO…' : '';
+  };
+  // Boot: a linha de status gira 3 mensagens e fixa em ONLINE.
+  (function boot() {
+    var lines = ['NÚCLEO ONLINE', 'GLOBE.GL LOCAL · SEM CDN', 'AGUARDANDO COMANDO'];
+    var el = document.getElementById('hud-status');
+    var i = 0;
+    var timer = setInterval(function () {
+      i += 1;
+      if (i >= lines.length || !el) { clearInterval(timer); return; }
+      el.innerHTML = 'S.E.V.E.R.I.N.O. // HOLO GLOBE 2.5D · <b>' + lines[i] + '</b> <span class="listen-tag"></span>';
+    }, 900);
+  })();
 
   if (window.ResizeObserver) {
     new ResizeObserver(function () {
