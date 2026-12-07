@@ -364,7 +364,11 @@ class HudWindow(QWidget):
             self.title_bar.mobile_button.setEnabled(False)
             self.title_bar.mobile_button.setToolTip("Mobile Companion desativado em config.json")
 
-        self.telemetry = TelemetryBar(float(config.get("monitor.network_max_mbps", 10)))
+        self.telemetry = TelemetryBar(
+            float(config.get("monitor.network_max_mbps", 10)),
+            ticker_seconds=int(config.get("sci_fi.ticker_seconds", 4) or 4))
+        if not bool(config.get("sci_fi.ticker_enabled", True)):
+            self.telemetry.set_ticker_enabled(False)
         layout.addWidget(self.telemetry)
 
         self.log_bar = SystemLogBar(self.bus, int(config.get("monitor.keep_history", 400)))
@@ -779,6 +783,12 @@ class HudWindow(QWidget):
 
     def _on_voice_listening(self, active):
         self.title_bar.voice_button.setText("🎙 OUVIDO" if active else "🎙 VOZ")
+        # Camada sci-fi (dez/2026): anel laranja pulsante no globo + ticker.
+        if self.globe is not None:
+            self.globe.set_listening(bool(active))
+        bar = getattr(self, "telemetry", None)
+        if bar is not None and hasattr(bar, "set_status"):
+            bar.set_status("ESCUTANDO…" if active else "SISTEMAS ONLINE")
 
     def _voice_trigger(self):
         self._sync_voice_context()
@@ -842,6 +852,11 @@ class HudWindow(QWidget):
             target["details"] = result.get("details", "")
             target["level"] = result.get("level", "info")
             self._fly_to_node(target, "VOZ")
+        # Camada sci-fi (dez/2026): "mostra as rotas" desenha pinos + arcos
+        # Petrópolis -> cada alvo das notícias, sem mover a câmera.
+        arcs = result.get("arcs")
+        if arcs and self.globe is not None:
+            self.globe.show_targets(arcs)
         overlay = result.get("overlay")
         if overlay:
             self.overlay.show_at(
