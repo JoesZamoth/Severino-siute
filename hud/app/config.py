@@ -15,8 +15,22 @@ DEFAULTS = {
         "height": 940,
         "always_on_top": False,
         "start_maximized": False,
-        "ui_scale": 1.0,
+        # Fontes maiores (dez/2026): 1.25 é o padrão para a HUD ser legível
+        # em tela cheia; 1.0 volta ao tamanho antigo.
+        "ui_scale": 1.25,
         "start_fullscreen": True,
+    },
+    # Fontes (dez/2026): tamanhos-base em pt, antes de aplicar ui_scale.
+    # body_pt é a fonte de corpo (antes mono 9pt), title_pt/display_pt a
+    # de títulos e relógio (antes display 14pt), small_pt a de rótulos e
+    # legendas (antes mono 7pt). ui_scale aqui é um alias de
+    # window.ui_scale: se os dois divergirem, vale fonts.ui_scale.
+    "fonts": {
+        "ui_scale": 1.25,
+        "body_pt": 11,
+        "title_pt": 18,
+        "display_pt": 18,
+        "small_pt": 9,
     },
     "weather": {
         "city": "Petrópolis, RJ",
