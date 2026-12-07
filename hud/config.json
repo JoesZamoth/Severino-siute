@@ -4,8 +4,15 @@
     "height": 940,
     "always_on_top": false,
     "start_maximized": false,
-    "ui_scale": 1.0,
+    "ui_scale": 1.25,
     "start_fullscreen": true
+  },
+  "fonts": {
+    "ui_scale": 1.25,
+    "body_pt": 11,
+    "title_pt": 18,
+    "display_pt": 18,
+    "small_pt": 9
   },
   "weather": {
     "city": "Petrópolis, RJ",
