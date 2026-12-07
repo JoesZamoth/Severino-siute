@@ -1,4 +1,11 @@
-"""Detector de wake word com Vosk (modelo leve pt-BR)."""
+"""Detector de wake word com Vosk (modelo leve pt-BR).
+
+Motor padrão. Opção nova (dez/2026): ``SEVERINO_WAKE_ENGINE=openwakeword``
+usa ``wake_word.wake_openwakeword.OpenWakeWordDetector`` — ONNX leve,
+sempre ligado, quase nada de CPU — mas exige um modelo ``.onnx`` treinado
+para "ô severino" (não existe modelo pré-treinado pt-BR). Sem modelo,
+use Vosk (padrão). Ver ``create_wake_detector()`` no fim deste módulo.
+"""
 
 from __future__ import annotations
 
@@ -142,3 +149,19 @@ class WakeDetector:
                             blocksize=512, device=self.device, callback=callback):
             while True:
                 time.sleep(0.2)
+
+
+def create_wake_detector(on_wake, **kwargs):
+    """Fábrica de wake word (dez/2026).
+
+    ``SEVERINO_WAKE_ENGINE=openwakeword`` -> OpenWakeWordDetector (ONNX,
+    sempre ligado, quase nada de CPU). Exige modelo ``.onnx`` treinado
+    para a frase — sem ele, levanta RuntimeError explicativo e quem
+    chama deve cair para o ``WakeDetector`` (Vosk, padrão).
+    Qualquer outro valor -> ``WakeDetector`` (Vosk, comportamento antigo).
+    """
+    if os.getenv("SEVERINO_WAKE_ENGINE", "vosk").strip().lower() == "openwakeword":
+        from .wake_openwakeword import OpenWakeWordDetector
+
+        return OpenWakeWordDetector(on_wake, **kwargs)
+    return WakeDetector(on_wake, **kwargs)
