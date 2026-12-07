@@ -1,0 +1,62 @@
+INFO:     127.0.0.1:57285 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57811 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57830 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58029 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58938 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59570 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61284 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62461 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62673 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58235 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58317 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49158 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "POST /cascade/stop/pc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "POST /cascade/start/pc HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50256 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50257 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50258 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50264 - "GET /documentacao HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50267 - "GET /criador-de-fabulas HTTP/1.1" 307 Temporary Redirect
+INFO:     192.168.0.116:50268 - "GET /estudio HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50269 - "GET /missoes HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50270 - "GET /acervo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50260 - "GET /cascade/status HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50271 - "GET /ollama/api/tags HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50276 - "GET /conteudo/documentos/METODO_E_SOLUCOES.md HTTP/1.1" 200 OK
+INFO:     192.168.0.116:50277 - "GET /pc HTTP/1.1" 403 Forbidden
+INFO:     192.168.0.116:50278 - "GET /api/pc/status HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50275 - "GET /cascade/vram HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50279 - "GET /console/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50280 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50282 - "GET /documentacao HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50284 - "GET /produtos/criador-de-fabulas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50286 - "GET /criador-de-fabulas HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50287 - "GET /estudio HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50288 - "GET /missoes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50289 - "GET /estrutura HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50290 - "GET /biblia HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50291 - "GET /personagens HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50292 - "GET /conta HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50293 - "GET /acervo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /assets/index-CWE6O9UR.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50295 - "GET /conteudo/documentos/METODO_E_SOLUCOES.md HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50296 - "GET /conteudo/exports/terra-sem-olhos.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50297 - "GET /assets/index-tGNIP-Hc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50298 - "GET /console/console.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50299 - "GET /ollama/api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50302 - "GET /pc HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50304 - "GET /api/pc/status HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50305 - "GET /assets/pdf.worker.min-yatZIOMy.mjs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50306 - "GET /conteudo/documentos/METODO_E_SOLUCOES.md HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50307 - "GET /conteudo/exports/terra-sem-olhos.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50308 - "GET /console/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /assets/index-tGNIP-Hc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55362 - "GET /assets/index-CX-MpC6P.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55364 - "GET /console/console.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55364 - "GET /console/console.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55364 - "GET /console/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /widget/severino-chat.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /support HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /widget/severino-chat.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /favicon.ico HTTP/1.1" 200 OK

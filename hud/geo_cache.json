@@ -1,0 +1,56 @@
+{
+  "severino": {
+    "name": "Severino",
+    "lat": -10.957624,
+    "lon": -39.9700213,
+    "display_name": "Severino, Queimadas, Bahia, Região Nordeste, 48860-000, Brasil",
+    "source": "nominatim",
+    "query": "Severino",
+    "ts": "2026-11-25 19:05:51"
+  },
+  "aluna chefia tranquilo": null,
+  "spotify": {
+    "name": "Spotify Camp Nou",
+    "lat": 41.3808806,
+    "lon": 2.1228182,
+    "display_name": "Spotify Camp Nou, Avinguda de Joan XXIII, la Maternitat, la Maternitat i Sant Ramon, les Corts, Barcelona, Barcelonès, Barcelona, Catalunha, 08028, Espanha",
+    "source": "nominatim",
+    "query": "Spotify",
+    "ts": "2026-11-26 14:44:50"
+  },
+  "fala": {
+    "name": "Lanseria International Airport",
+    "lat": -25.9396667,
+    "lon": 27.9261711,
+    "display_name": "Lanseria International Airport, Thunderbolt Lane, Lanseria Corporate Estates, Johannesburg Ward 96, City of Johannesburg Metropolitan Municipality, Gautengue, 1748, África do Sul",
+    "source": "nominatim",
+    "query": "Fala",
+    "ts": "2026-11-26 14:47:30"
+  },
+  "leia a noticia": null,
+  "chuva": {
+    "name": "Gue",
+    "lat": 32.1310531,
+    "lon": 78.5697113,
+    "display_name": "Gue, Spiti, Lahaul and Spiti, Himachal Pradesh, Índia",
+    "source": "nominatim",
+    "query": "Chuva",
+    "ts": "2026-11-26 15:20:35"
+  },
+  "abrir radar de chuva": null,
+  "como esta o clima": null,
+  "leia as noticias": null,
+  "leia": {
+    "name": "Leia",
+    "label": "Leia",
+    "city": "Leia",
+    "country": "",
+    "code": "",
+    "lat": 68.3346468,
+    "lon": 16.1386915,
+    "source": "nominatim",
+    "query": "leia",
+    "display_name": "Leia, Narvik, Nordland, Noruega",
+    "ts": "2026-11-27 16:34:50"
+  }
+}

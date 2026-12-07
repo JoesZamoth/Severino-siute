@@ -1,0 +1,102 @@
+INFO:     Started server process [14048]
+INFO:     Waiting for application startup.
+2026-11-27 15:29:45,062 | INFO | cascade | Plantão always-on: assistant, hotkey, ollama, pc, voice, wake
+2026-11-27 15:29:53,135 | INFO | cascade | Iniciando ollama: ollama serve
+2026-11-27 15:30:05,459 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:30:05,460 | INFO | cascade | Serviço ollama pronto.
+2026-11-27 15:30:05,461 | INFO | cascade | Iniciando assistant: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+2026-11-27 15:30:08,936 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:30:08,938 | INFO | cascade | Serviço assistant pronto.
+2026-11-27 15:30:08,939 | INFO | cascade | Iniciando hotkey: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe hotkey.py
+2026-11-27 15:30:10,953 | INFO | cascade | Serviço hotkey pronto.
+2026-11-27 15:30:11,080 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:30:15,126 | INFO | cascade | Iniciando pc: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8003
+2026-11-27 15:30:17,987 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 15:30:17,988 | INFO | cascade | Serviço pc pronto.
+2026-11-27 15:30:22,027 | INFO | cascade | Iniciando voice: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001
+2026-11-27 15:31:39,850 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:31:39,850 | INFO | cascade | Serviço voice pronto.
+2026-11-27 15:31:39,860 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:31:39,885 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:31:39,885 | INFO | cascade | Iniciando wake: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m wake_word.cli
+2026-11-27 15:31:42,901 | INFO | cascade | Serviço wake pronto.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-11-27 15:34:37,470 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:34:37,485 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:34:37,502 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:34:37,518 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:26,641 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:40:26,660 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:26,674 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:26,689 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:50,744 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:40:50,759 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:50,789 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:40:50,815 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 15:41:24,221 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 15:41:24,235 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 15:41:24,250 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 15:41:24,263 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 16:03:31,124 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 16:03:31,142 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 16:03:31,161 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 16:03:31,180 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 16:16:46,663 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 16:16:46,680 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 16:16:46,698 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 16:16:46,720 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 16:41:49,947 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 16:41:49,964 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 16:41:49,984 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 16:41:50,001 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 16:57:51,451 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 16:57:51,473 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 16:57:51,488 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 16:57:51,509 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 17:00:11,471 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 17:00:11,489 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 17:00:11,508 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 17:00:11,525 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 21:08:59,958 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 21:08:59,989 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 21:09:00,024 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 21:09:00,051 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 21:09:42,034 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 21:09:42,050 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 21:09:42,068 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 21:09:42,091 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 23:01:55,269 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 23:01:55,295 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 23:01:55,330 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 23:01:55,355 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 23:02:18,911 | INFO | cascade | Encerrando serviço pc (pid 11192).
+2026-11-27 23:02:23,049 | INFO | cascade | Iniciando pc: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8003
+2026-11-27 23:02:25,846 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-27 23:02:25,847 | INFO | cascade | Serviço pc pronto.
+2026-11-27 23:02:25,918 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-27 23:02:25,931 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-27 23:02:25,946 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-27 23:02:25,967 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:32,830 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,311 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,347 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,361 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,402 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,482 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,501 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,571 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,754 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,773 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:33,792 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 00:57:34,275 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-29 00:57:34,352 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-29 00:57:34,369 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-29 23:53:09,356 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 23:53:09,676 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 23:53:10,157 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/widget/severino-chat.js "HTTP/1.1 200 OK"
+2026-11-29 23:53:11,210 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 23:53:11,275 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/support "HTTP/1.1 200 OK"
+2026-11-29 23:53:11,325 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-29 23:53:11,357 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/widget/severino-chat.css "HTTP/1.1 200 OK"
+2026-11-29 23:53:11,657 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"

@@ -1,0 +1,1 @@
+[20032:13956:1125/182213.987:ERROR:direct_composition_support.cc(1122)] QueryInterface to IDCompositionDevice4 failed: Não há suporte para esta interface (0x80004002)

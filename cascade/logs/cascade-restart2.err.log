@@ -1,0 +1,60 @@
+INFO:     Started server process [2244]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-11-26 16:21:29,170 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:21:47,925 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:21:47,927 | INFO | cascade | Iniciando assistant: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+2026-11-26 16:21:50,727 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:21:50,728 | INFO | cascade | Serviço assistant pronto.
+2026-11-26 16:21:50,799 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:21:50,815 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:21:58,869 | INFO | cascade | Iniciando voice: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001
+2026-11-26 16:22:58,405 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:22:58,405 | INFO | cascade | Serviço voice pronto.
+2026-11-26 16:22:58,476 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:22:58,491 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:22:58,509 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:04,550 | INFO | cascade | Iniciando pc: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8003
+2026-11-26 16:23:07,366 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,369 | INFO | cascade | Serviço pc pronto.
+2026-11-26 16:23:07,442 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,456 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,470 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,484 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,507 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,521 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:07,523 | INFO | cascade | Iniciando wake: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m wake_word.cli
+2026-11-26 16:23:10,522 | INFO | cascade | Serviço wake pronto.
+2026-11-26 16:23:10,594 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:23:10,607 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:10,623 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:10,641 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:10,647 | INFO | cascade | Iniciando hotkey: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe hotkey.py
+2026-11-26 16:23:12,653 | INFO | cascade | Serviço hotkey pronto.
+2026-11-26 16:23:12,723 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:23:12,737 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:12,754 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:23:12,767 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:24:21,357 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:24:21,377 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:24:21,392 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:24:21,405 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:25:56,794 | INFO | cascade | Encerrando serviço wake (pid 25284).
+2026-11-26 16:25:56,893 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:25:56,909 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:25:56,910 | INFO | cascade | Iniciando wake: C:\Users\Win\AppData\Local\Programs\Python\Python39\python.exe -m wake_word.cli
+2026-11-26 16:25:59,928 | INFO | cascade | Serviço wake pronto.
+2026-11-26 16:26:00,003 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:26:00,022 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:26:00,037 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:26:00,050 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:26:12,664 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:26:12,680 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8002/health "HTTP/1.1 200 OK"
+2026-11-26 16:26:12,696 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:26:12,712 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"
+2026-11-26 16:36:55,722 | INFO | cascade | Serviço assistant ocioso há 900s; encerrando.
+2026-11-26 16:36:55,722 | INFO | cascade | Encerrando serviço assistant (pid 10044).
+2026-11-26 16:37:16,463 | INFO | httpx | HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-11-26 16:37:18,490 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8001/health "HTTP/1.1 200 OK"
+2026-11-26 16:37:18,504 | INFO | httpx | HTTP Request: GET http://127.0.0.1:8003/health "HTTP/1.1 200 OK"

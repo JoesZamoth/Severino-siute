@@ -1,0 +1,10 @@
+{
+  "BaseUrl": "http://127.0.0.1:8080",
+  "UserName": "Operador local",
+  "UserRole": "user",
+  "PollSeconds": 20,
+  "CascadeDir": "C:\\empresa\\03-SERVICOS\\severino-suite\\cascade",
+  "CityName": "Petrópolis, RJ",
+  "Latitude": -22.505,
+  "Longitude": -43.17861
+}

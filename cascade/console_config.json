@@ -1,0 +1,37 @@
+{
+  "title": "Estação Thrive",
+  "subtitle": "Tudo aqui · processos isolados",
+  "tabs": {
+    "support": "Suporte",
+    "voice": "Voz",
+    "system": "Sistema"
+  },
+  "support": {
+    "text": "S.E.V.E.R.I.N.O. responde dúvidas públicas sobre produtos, planos e funcionamento do ecossistema. Questões de conta, contrato ou cobrança são tratadas na Área do Cliente.",
+    "chatButton": "Abrir chat no site",
+    "supportButton": "Ver página de suporte",
+    "iframeTitle": "Suporte S.E.V.E.R.I.N.O."
+  },
+  "voice": {
+    "text": "Voz clonada do Severino. O primeiro áudio carrega o modelo na GPU e pode levar cerca de um minuto. O processamento acontece neste computador.",
+    "textDefault": "Tô na área, chefia.",
+    "speakButton": "Falar",
+    "healthButton": "Verificar estado"
+  },
+  "system": {
+    "text": "Serviços iniciados sob demanda. O cascade só encerra os processos que ele mesmo iniciou. O plantão mantém núcleo, voz e escuta sempre disponíveis.",
+    "refreshButton": "Atualizar status",
+    "opencodeButton": "Abrir OpenCode",
+    "wakeButton": "Escutar “Ô Severino”",
+    "vramLabel": "Memória de vídeo",
+    "lanBadge": "Acesso LAN",
+    "copyButton": "Copiar link do celular",
+    "lanWarning": "A estação PC (:8003) lê arquivos, clica na tela e executa comandos. Ela não abre na rede — o celular acessa somente este site.",
+    "studioTitle": "Criador de Fábulas",
+    "studioText": "Demonstração local com dados salvos no navegador: 14 fases, Bíblia do Universo, Guardião de continuidade e exportações.",
+    "studioButton": "Abrir demonstração",
+    "missionsTitle": "Missões do sistema",
+    "missionsText": "Painel global: veja o que falta em cada universo, responda por caixas e anexe PDF/.docx. Funciona no celular pela rede local.",
+    "missionsButton": "Abrir missões"
+  }
+}

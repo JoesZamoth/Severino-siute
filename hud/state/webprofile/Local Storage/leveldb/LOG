@@ -1,0 +1,6 @@
+2026/12/07-08:37:23.426 5664 Reusing MANIFEST C:\empresa\03-SERVICOS\severino-hud\state\webprofile\Local Storage\leveldb/MANIFEST-000001
+2026/12/07-08:37:23.475 5664 Recovering log #13
+2026/12/07-08:37:23.476 5664 Reusing old log C:\empresa\03-SERVICOS\severino-hud\state\webprofile\Local Storage\leveldb/000013.log 
+2026/12/07-08:59:15.593 5664 Level-0 table #17: started
+2026/12/07-08:59:15.597 5664 Level-0 table #17: 14778 bytes OK
+2026/12/07-08:59:15.599 5664 Delete type=0 #13

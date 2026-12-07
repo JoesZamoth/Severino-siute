@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>S.E.V.E.R.I.N.O. · HOLO GLOBE</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #060B16; color: #C8E6F2; font-family: "JetBrains Mono", Consolas, monospace; }
+  #globe { position: absolute; inset: 0; }
+  #grid { position: absolute; inset: 0; pointer-events: none; opacity: .22;
+    background-image: linear-gradient(#10263A 1px, transparent 1px), linear-gradient(90deg, #10263A 1px, transparent 1px);
+    background-size: 40px 40px; }
+  #scan { position: absolute; inset: 0; pointer-events: none; opacity: .08;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, #00F3FF 4px, transparent 5px); }
+  #hud-card { position: absolute; left: 12px; bottom: 12px; width: min(340px, 46%);
+    padding: 10px 12px; background: rgba(6,11,22,.86); border: 1px solid rgba(0,243,255,.42);
+    box-shadow: 0 0 18px rgba(0,243,255,.16), inset 0 0 24px rgba(0,243,255,.05);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  #hud-card.on { opacity: 1; }
+  #hud-tag { font-size: 9px; letter-spacing: 2px; color: #00F3FF; }
+  #hud-label { margin: 5px 0 3px; font-size: 14px; font-weight: bold; letter-spacing: 1px; color: #00F3FF;
+    text-shadow: 0 0 10px rgba(0,243,255,.65); }
+  #hud-details { font-size: 10px; line-height: 1.45; color: #C8E6F2; white-space: pre-wrap; word-break: break-word; }
+  #hud-coord { margin-top: 6px; font-size: 9px; color: #6E93A8; }
+  #hud-card.warn { border-color: #FFAA00; } #hud-card.warn #hud-label { color: #FFAA00; text-shadow: 0 0 10px rgba(255,170,0,.6); }
+  #hud-card.crit { border-color: #FF2A55; } #hud-card.crit #hud-label { color: #FF2A55; text-shadow: 0 0 10px rgba(255,42,85,.6); }
+  #hud-card.ok { border-color: #00FF88; } #hud-card.ok #hud-label { color: #00FF88; text-shadow: 0 0 10px rgba(0,255,136,.6); }
+  .pin { position: relative; width: 14px; height: 14px; transform: translate(-50%, -50%); }
+  .pin i { position: absolute; inset: 4px; border-radius: 50%; background: #00F3FF; box-shadow: 0 0 12px #00F3FF; }
+  .pin::after { content: ''; position: absolute; inset: 0; border: 1px solid #00F3FF; border-radius: 50%;
+    animation: pulse 1.8s ease-out infinite; }
+  .pin b { position: absolute; left: 16px; top: -4px; white-space: nowrap; font-size: 9px; letter-spacing: 1px;
+    color: #00F3FF; text-shadow: 0 0 8px #00F3FF; }
+  .pin.warn i, .pin.warn::after { background: #FFAA00; border-color: #FFAA00; box-shadow: 0 0 12px #FFAA00; }
+  .pin.warn b { color: #FFAA00; text-shadow: 0 0 8px #FFAA00; }
+  .pin.crit i, .pin.crit::after { background: #FF2A55; border-color: #FF2A55; box-shadow: 0 0 12px #FF2A55; }
+  .pin.crit b { color: #FF2A55; text-shadow: 0 0 8px #FF2A55; }
+  .pin.ok i, .pin.ok::after { background: #00FF88; border-color: #00FF88; box-shadow: 0 0 12px #00FF88; }
+  .pin.ok b { color: #00FF88; text-shadow: 0 0 8px #00FF88; }
+  @keyframes pulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="grid"></div>
+<div id="scan"></div>
+<div id="hud-card">
+  <div id="hud-tag">// ALVO TÁTICO</div>
+  <div id="hud-label">AGUARDANDO COMANDO</div>
+  <div id="hud-details">Diga “clima em Tóquio” ou clique em um nó do mapa.</div>
+  <div id="hud-coord">LAT — · LON —</div>
+</div>
+<script src="assets/globe.gl.min.js"></script>
+<script src="assets/topojson-client.min.js"></script>
+<script src="assets/countries-110m.js"></script>
+<script>
+(function () {
+  if (!window.Globe || !window.topojson || !window.WORLD_TOPO) {
+    document.getElementById('hud-label').textContent = 'WEBGL INDISPONÍVEL';
+    window.severinoFly = function () {};
+    window.severinoReset = function () {};
+    window.severinoStatus = function () { return '{}'; };
+    return;
+  }
+  var host = document.getElementById('globe');
+  var countries = topojson.feature(window.WORLD_TOPO, window.WORLD_TOPO.objects.countries).features;
+  var dots = countries.map(function (f) {
+    var lon = 0, lat = 0, n = 0, rings = (f.geometry && f.geometry.coordinates) || [];
+    rings.forEach(function (ring) {
+      ring.forEach(function (point) { lon += point[0]; lat += point[1]; n += 1; });
+    });
+    return { lat: n ? lat / n : 0, lng: n ? lon / n : 0 };
+  }).filter(function (d) { return isFinite(d.lat) && isFinite(d.lng); });
+
+  var globe = Globe()(host, host.clientWidth, host.clientHeight)
+    .backgroundColor('rgba(6, 11, 22, 0)')
+    .showAtmosphere(true)
+    .atmosphereColor('#00F3FF')
+    .atmosphereAltitude(0.17)
+    .polygonsData(countries)
+    .polygonCapColor(function () { return 'rgba(0, 243, 255, 0.035)'; })
+    .polygonSideColor(function () { return 'rgba(0, 243, 255, 0.015)'; })
+    .polygonStrokeColor(function () { return 'rgba(0, 243, 255, 0.42)'; })
+    .polygonAltitude(function () { return 0.004; })
+    .pointsData(dots)
+    .pointLat('lat')
+    .pointLng('lng')
+    .pointColor(function () { return '#00F3FF'; })
+    .pointAltitude(0.012)
+    .pointRadius(0.16)
+    .ringsData([])
+    .ringLat('lat')
+    .ringLng('lng')
+    .ringColor(function () { return function (t) { return 'rgba(0,243,255,' + (1 - t) + ')'; }; })
+    .ringMaxRadius(4)
+    .ringPropagationSpeed(1.6)
+    .ringRepeatPeriod(1000)
+    .htmlElementsData([])
+    .htmlLat('lat')
+    .htmlLng('lng')
+    .htmlAltitude(0.02)
+    .htmlElement(function (d) {
+      var pin = document.createElement('div');
+      pin.className = 'pin ' + (d.level || 'info');
+      pin.innerHTML = '<i></i><b>' + String(d.label || '').replace(/[<>&]/g, '') + '</b>';
+      return pin;
+    });
+
+  globe.controls().autoRotate = true;
+  globe.controls().autoRotateSpeed = 0.32;
+  globe.controls().enableDamping = true;
+  globe.controls().dampingFactor = 0.06;
+
+  var idleTimer = null;
+  var active = true;
+  var last = { lat: null, lng: null, label: '', details: '', level: 'info' };
+
+  function hold() {
+    globe.controls().autoRotate = false;
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+  }
+  function resume() {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (active) globe.controls().autoRotate = true;
+    }, 8000);
+  }
+
+  window.severinoFly = function (lat, lng, label, details, level) {
+    lat = Number(lat) || 0; lng = Number(lng) || 0;
+    label = String(label || 'ALVO'); details = String(details || '');
+    level = ['info', 'ok', 'warn', 'crit'].indexOf(level) >= 0 ? level : 'info';
+    last = { lat: lat, lng: lng, label: label, details: details, level: level };
+    hold();
+    globe.pointOfView({ lat: lat, lng: lng, altitude: 0.42 }, 1500);
+    globe.ringsData([{ lat: lat, lng: lng }]);
+    globe.htmlElementsData([{ lat: lat, lng: lng, label: label, level: level }]);
+    var card = document.getElementById('hud-card');
+    card.className = 'on ' + level;
+    document.getElementById('hud-label').textContent = label;
+    document.getElementById('hud-details').textContent = details;
+    document.getElementById('hud-coord').textContent =
+      'LAT ' + lat.toFixed(4) + ' · LON ' + lng.toFixed(4);
+    resume();
+  };
+  window.severinoReset = function () {
+    hold();
+    last = { lat: null, lng: null, label: '', details: '', level: 'info' };
+    globe.pointOfView({ lat: -22.505, lng: -43.178, altitude: 1.6 }, 900);
+    globe.ringsData([]);
+    globe.htmlElementsData([]);
+    var card = document.getElementById('hud-card');
+    card.className = '';
+    document.getElementById('hud-tag').textContent = '// ALVO TÁTICO';
+    document.getElementById('hud-label').textContent = 'AGUARDANDO COMANDO';
+    document.getElementById('hud-details').textContent =
+      'Diga “clima em Tóquio” ou clique em um nó do mapa.';
+    document.getElementById('hud-coord').textContent = 'LAT — · LON —';
+    globe.controls().autoRotate = true;
+    globe.controls().autoRotateSpeed = 0.32;
+    resume();
+  };
+  window.severinoActive = function (value) {
+    active = !!value;
+    if (active) resume(); else hold();
+  };
+  window.severinoStatus = function () { return JSON.stringify(last); };
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      globe.width(host.clientWidth || 400).height(host.clientHeight || 300);
+    }).observe(host);
+  }
+})();
+</script>
+</body>
+</html>

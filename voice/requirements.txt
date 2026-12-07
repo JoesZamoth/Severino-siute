@@ -1,0 +1,35 @@
+# S.E.V.E.R.I.N.O. Voice — dependências do microserviço
+# Instale os wheels CUDA do PyTorch ANTES deste arquivo (ver README.md):
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+pydantic>=2.5,<3
+python-dotenv>=1.0,<2
+# Starlette 0.49 usa anyio.to_thread (anyio>=4); httpx 0.24 força anyio 3.
+anyio>=4,<5
+httpx>=0.27,<1
+
+# Coqui TTS com modelo XTTS v2 (multilingual, suporta pt)
+# spaCy 3.8 não publica wheel para Python 3.9; fixar 3.7.5 evita build failure.
+spacy==3.7.5
+thinc==8.2.5
+bangla==0.0.3
+TTS==0.22.0
+# Coqui TTS 0.22 usa BeamSearchScorer, removido em transformers recentes.
+transformers==4.44.2
+tokenizers==0.19.1
+huggingface-hub==0.25.2
+
+# PyTorch / CUDA (já satisfeito se instalado via índice CUDA acima)
+torch>=2.1.0,<2.6.0
+torchaudio>=2.1.0,<2.6.0
+
+# Coqui TTS 0.22 não é compatível com NumPy 2.x
+numpy<2
+soundfile>=0.12,<1
+scipy>=1.11,<2
+
+# Wake word em português (modelo leve vosk-model-small-pt-0.3)
+vosk>=0.3.45,<1
+sounddevice>=0.4,<1

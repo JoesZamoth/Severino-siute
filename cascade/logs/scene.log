@@ -1,0 +1,4 @@
+C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\runpy.py:127: RuntimeWarning: 'wake_word.scene' found in sys.modules after import of package 'wake_word', but prior to execution of 'wake_word.scene'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Não foi possível falar a saudação: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente
+Cena de entrada (atalho): voz=indisponível apps=bloco de notas

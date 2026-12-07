@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "S.E.V.E.R.I.N.O. Mobile Companion",
+  "short_name": "S.E.V.E.R.I.N.O.",
+  "description": "Ponte tática com a HUD local — clima, bolsa, globo, OpenCode e comando de voz.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060B16",
+  "theme_color": "#00F3FF",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "/mobile-assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/mobile-assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Radar de chuva", "short_name": "Radar", "url": "/?cmd=radar"},
+    {"name": "Bolsa", "short_name": "Bolsa", "url": "/?cmd=mercado"},
+    {"name": "Globo tático", "short_name": "Globo", "url": "/?cmd=globo"},
+    {"name": "PC / OpenCode", "short_name": "PC", "url": "/?cmd=pc"}
+  ]
+}

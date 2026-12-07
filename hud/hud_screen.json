@@ -1,0 +1,282 @@
+{
+  "MODO COMANDO": {
+    "header": [
+      "FOCO: 01 · THE NEWS",
+      "SEED 5227"
+    ],
+    "cards": [
+      {
+        "key": "the_news",
+        "title": "01 · THE NEWS",
+        "texts": [
+          "01 · THE NEWS",
+          "BEEHIIV · EDIÇÃO 27/11/2026 · 30 MIN",
+          "EDIÇÃO 27/11/2026 · 27/11 09:02",
+          "BEEHIIV",
+          "🌐 GLOBO",
+          "hoje, você vai ler &quot;oferta&quot; mais vezes do que &quot;bom dia&quot;. por isso, vamos equilibrar o placar: bom dia, bom dia, bom dia. dito isso, fica tranquilo: as ofertas que realmente valem a pena estão logo aí embaixo.… | Destaques: Quem vai comandar a Fazenda?; Um tour pelas principais notícias desta sexta; Quem manda na América Latina?",
+          "<span style='color:#00F3FF'>▸ ECONOMIA</span> Quem vai comandar a Fazenda?<br><span style='color:#6E93A8'>　Fim do suspense: Trabuco topou. Após reunião no Palácio do Planalto, o banqueiro aceitou o convite de Lula para comandar o Ministério da Fazenda. Já f</span><br><span style='color:#00F3FF'>▸ BRASIL</span> Um tour pelas principais notícias desta sexta<br><span style='color:#6E93A8'>　Tesoura nos privilégios? O governo discute rever supersalários , emendas parlamentares e a aposentadoria de militares em uma nova PEC fiscal, segundo </span><br><span style='color:#00F3FF'>▸ MUNDO</span> Quem manda na América Latina?<br><span style='color:#6E93A8'>　Nem toda missão de paz sai como o planejado. Nayib Bukele, presidente de El Salvador, acabou de permitir que militares deixem o Haiti após 3 soldados </span><br><span style='color:#00F3FF'>▸ TECNOLOGIA</span> O chip do futuro está mais próximo<br><span style='color:#6E93A8'>　Ontem foi a vez dos satélites, mas o Musk também ganhou aprovação para mexer no cérebro. A Neuralink recebeu o aval da &quot;Anvisa americana&quot; para iniciar</span>",
+          "BEEHIIV · 5 tópico(s) · 16:38:11"
+        ],
+        "geometry": [
+          0,
+          1359,
+          220,
+          306
+        ]
+      },
+      {
+        "key": "market_laws",
+        "title": "02 · LEIS E BOLSA",
+        "texts": [
+          "02 · LEIS E BOLSA",
+          "YAHOO + GOOGLE NEWS · 5 MIN · SPARKLINES",
+          "<span style='color:#00FF88'>IBOV R$ 177.055 +0.14%</span> · <span style='color:#FF2A55'>USD/BRL R$ 5,52 -2.29%</span> · <span style='color:#FF2A55'>BTC US$ 59.942 -0.92%</span> · <span style='color:#00FF88'>S&P500 US$ 7.297 +1.60%</span>",
+          "URGENTE: consultando manchetes…",
+          "BOLSA 16:38:11 · LEIS 12"
+        ],
+        "geometry": [
+          0,
+          178,
+          220,
+          222
+        ]
+      },
+      {
+        "key": "daily",
+        "title": "03 · COTIDIANO",
+        "texts": [
+          "03 · COTIDIANO",
+          "PETRÓPOLIS/RJ · CLIMA + TRÂNSITO + FOCO",
+          "sexta-feira, 27 de novembro de 2026",
+          "CHUVA 89%",
+          "19.4°C · Nublado",
+          "Petrópolis, RJ · sensação 19.4°C · umidade 68% · vento ? km/h",
+          "CHUVA 6H: pico 89%  89% / 87% / 80% / 63% / 41% / 25%  ⚠ ALTO",
+          "PROGRESSO DO DIA 69%",
+          "<span style='color:#6E93A8'>TRÂNSITO: sem alertas nas últimas 6h</span>",
+          "<b>sexta-feira, 27 de novembro de 2026</b><br>CLIMA · 19.4°C, Nublado<br>CHUVA 6H · pico 89%<br>AGENDA / IBOV / THE NEWS · fontes das fases 2 e 3",
+          "FOCO HOJE",
+          "+",
+          "nenhuma tarefa · use o campo acima"
+        ],
+        "geometry": [
+          0,
+          1095,
+          220,
+          254
+        ]
+      },
+      {
+        "key": "spotify",
+        "title": "04 · SPOTIFY",
+        "texts": [
+          "04 · SPOTIFY",
+          "WINDOWS MEDIA CONTROL · NATIVO",
+          "SEM\nCAPA",
+          "SPOTIFY",
+          "SMTC · detectando sessão…",
+          "AGUARDANDO",
+          "⏮",
+          "▶",
+          "⏭",
+          "ABRIR SPOTIFY"
+        ],
+        "geometry": [
+          0,
+          0,
+          220,
+          168
+        ]
+      },
+      {
+        "key": "streamings",
+        "title": "05 · STREAMINGS",
+        "texts": [
+          "05 · STREAMINGS",
+          "TOP 5 BRASIL · RSS · 6 H",
+          "RSS · 5 item(s) · 16:38:10",
+          "SEM\nPOSTER",
+          "<span style='color:#00F3FF'>As Novas Desventuras de Cliff Booth , de David Finch</span><br><span style='color:#6E93A8'>FILME · ★ — · STREAMING</span>",
+          "<span style='color:#00F3FF'>Terror, queer, colegial, anos 2000: 'O Corpo' parece</span><br><span style='color:#6E93A8'>FILME · ★ — · STREAMING</span>",
+          "<span style='color:#00F3FF'>The Chosen | 6ª temporada ganha data de estreia na N</span><br><span style='color:#6E93A8'>SÉRIE · ★ — · Netflix</span>",
+          "<span style='color:#00F3FF'>'O Corpo': por que uma série da Netflix está despert</span><br><span style='color:#6E93A8'>SÉRIE · ★ — · Netflix</span>",
+          "<span style='color:#00F3FF'>‘Fool Night’ estreia completa na Netflix e ‘Casadas </span><br><span style='color:#6E93A8'>FILME · ★ — · Netflix</span>"
+        ],
+        "geometry": [
+          0,
+          410,
+          220,
+          462
+        ]
+      },
+      {
+        "key": "system",
+        "title": "06 · SISTEMA",
+        "texts": [
+          "06 · SISTEMA",
+          "CPU 62% · RAM 71% · PING 7ms · 16:38:11",
+          "ESTABILIDADE: ESTÁVEL",
+          "SEM CAPTURA",
+          "TELA AO VIVO",
+          "TELA: —",
+          "CPU: 62.2%",
+          "RAM: 11.32 / 15.92 GB (71%)",
+          "DOWN 0.26 MB/s · UP 0.10 MB/s",
+          "PING 1.1.1.1: 7 ms",
+          "PROCESSOS: 251 · OPENCODE: ATIVO",
+          "62%",
+          "71%",
+          "TELA AO VIVO: TELA: —"
+        ],
+        "geometry": [
+          0,
+          882,
+          220,
+          203
+        ]
+      },
+      {
+        "key": "focus_center",
+        "title": "CENTRO · FOCO",
+        "texts": [
+          "CENTRO · FOCO",
+          "CENA · BRIEFING · ALVO DO GLOBO",
+          "CAPA\nBrasília",
+          "🌅 BRIEFING / CENA",
+          "ALVO: Brasília"
+        ],
+        "geometry": [
+          6,
+          332,
+          408,
+          96
+        ]
+      }
+    ],
+    "dock": [
+      "DOCK: github, whatsapp, protonmail, gmail, spotify, gemini, chatgpt, tradingview, terminal, git, wt, notepad, calc"
+    ],
+    "mini_windows": [
+      "MINI JANELA whatsapp · https://web.whatsapp.com",
+      "MINI JANELA spotify · https://open.spotify.com",
+      "MINI JANELA gmail · https://mail.google.com",
+      "MINI JANELA protonmail · https://mail.proton.me"
+    ]
+  },
+  "MODO DEV": {
+    "texts": [
+      "[-]",
+      "MEDIDORES GLOBAIS",
+      "CPU / RAM / TRÁFEGO DE REDE",
+      "STARTUP APPS",
+      "HKCU RUN + SHELL:STARTUP",
+      "Iniciar S.E.V.E.R.I.N.O. com o Windows",
+      "DESATIVAR",
+      "ATIVAR",
+      "OPENCODE · LIVE",
+      "PROCESSO · SESSÃO · CONTEXTO (ESTIMATIVA)",
+      "OPENCODE: ATIVO",
+      "PIDs: 1532, 3852, 4356, 5556, 6352, 6592, 6724, 7252, 7744, 7864, 9308, 9836, 10228, 13580, 14800, 15056, 15108, 15220, 15284, 17304\nSessão: 1h 28min\nCPU soma: 0.0%\nRAM soma: 1298.1 MB\nArquivos de sessão: 1978 bytes",
+      "CONTEXTO 0%",
+      "Último arquivo: C:\\empresa\\03-SERVICOS\\severino-hud\\traffic_cache.json · 16:38:10",
+      "GERENCIADOR TÁTICO",
+      "TOP 5 · ENCERRAMENTO COM CONFIRMAÇÃO",
+      "Ordenar:",
+      "251 processos · RX 0.57 GB / TX 0.25 GB",
+      "730",
+      "X",
+      "649",
+      "636",
+      "550",
+      "518"
+    ]
+  },
+  "MODO STEALTH": {
+    "texts": [
+      "[-]",
+      "S.E.V.E.R.I.N.O. // STEALTH",
+      "BARRA COMPACTA · ALTERNE AS ABAS",
+      "16:38:11  sexta-feira, 27 de novembro de 2026",
+      "CLIMA: 19.4°C · Nublado",
+      "OPENCODE: ATIVO · 1h 28min",
+      "ALERTAS: chance de chuva de 89%"
+    ]
+  },
+  "NUCLEO": {
+    "texts": [
+      "16:38:11 · sexta-feira, 27 de novembro de 2026"
+    ]
+  },
+  "TELEMETRIA": {
+    "texts": [
+      "CPU 72.5%",
+      "RAM 70.6%",
+      "REDE 0.00 Mb/s",
+      "PULSO CPU 72% · REDE 0.00 Mb/s"
+    ]
+  },
+  "SYSTEM_LOG": {
+    "texts": [
+      "[16:38:08] VIEW: tela cheia sem bordas · F11/Esc para sair",
+      "[16:38:08] GLOBO: CACHE → Brasília · -15.790, -47.880",
+      "[16:38:08] HOTKEY: falha ao registrar Alt+Space (erro 1409)",
+      "[16:38:08] HOTKEY: activated: Ctrl+Alt+Space",
+      "[16:38:08] HOTKEY: falha ao registrar Ctrl+Shift+V (erro 1409)",
+      "[16:38:08] HOTKEY: falha ao registrar Ctrl+Shift+D (erro 1409)",
+      "[16:38:08] VOZ: comando por voz ativo (🎙 ou Ctrl+Shift+V)",
+      "[16:38:08] BOOT: HUD iniciado · cache · globo/voz/overlay/mobile ativos",
+      "[16:38:10] DOCK: mini janela WHATSAPP aberta na gaveta",
+      "[16:38:10] GMAIL: Configure SEVERINO_GMAIL_USER e SEVERINO_GMAIL_APP_PASSWORD",
+      "[16:38:10] AGENDA: Configure SEVERINO_ICS_URL ou SEVERINO_ICS_PATH",
+      "[16:38:10] WEATHER: Petrópolis, RJ · Nublado",
+      "[16:38:10] ALERT: chance de chuva de 89% nas próximas horas",
+      "[16:38:10] BRIEF: briefing matinal gerado",
+      "[16:38:10] DOCK: mini janela SPOTIFY aberta na gaveta",
+      "[16:38:11] DOCK: mini janela GMAIL aberta na gaveta",
+      "[16:38:11] DOCK: mini janela PROTONMAIL aberta na gaveta",
+      "[16:38:11] OPENCODE: PIDs 1532, 3852, 4356, 5556, 6352, 6592, 6724, 7252, 7744, 7864, 9308, 9836, 10228, 13580, 14800, 15056, 15108, 15220, 15284, 17304 · sessão 1h 28min",
+      "[16:38:11] LEIS: 12 manchetes · SENADO: Vídeo: Senadores destacam qualidades de indicado à Fazenda e apontam d",
+      "[16:38:11] BOLSA: IBOV R$ 177.055 · USD/BRL R$ 5,52 · BTC US$ 59.942 · S&P500 US$ 7.297",
+      "[16:38:11] NEWS: mapa com 5 nós · RSS configurada",
+      "[16:38:11] MAPA: BR · Brasília — Quem vai comandar a Fazenda?",
+      "[16:38:11] GLOBO: MAPA → Brasília · -15.790, -47.880"
+    ]
+  },
+  "HOLO_OVERLAY": {
+    "texts": [
+      "HOLO GLOBE 2.5D · COMANDO TÁTICO",
+      "ABA 1: MAPA TÁTICO · GLOBO NO CENTRO",
+      "ABA 2: DOSSIÊ DO ALVO"
+    ]
+  },
+  "VOZ": {
+    "texts": [
+      "VOZ: ATIVO · motor xtts_bridge · perfil PRONTO",
+      "CACHE: 0 frases em voice_cache",
+      "MODO TEXTO OFF · FILA 0"
+    ]
+  },
+  "GLOBO": {
+    "texts": [
+      "ALVO Brasília · LAT -15.79 · LON -47.88"
+    ]
+  },
+  "MOBILE": {
+    "texts": [
+      "OFF"
+    ]
+  },
+  "ISOLAMENTO": {
+    "texts": [
+      "INSTALAÇÃO severino-hud-local",
+      "RAIZ C:\\empresa\\03-SERVICOS\\severino-hud",
+      "CONFIG/CACHE/ESTADO LOCAIS",
+      "WEBPROFILE/COOKIES C:\\empresa\\03-SERVICOS\\severino-hud\\state\\webprofile",
+      "PERFIL DE VOZ C:\\empresa\\03-SERVICOS\\severino-hud\\state\\voice_profile",
+      "CACHE DE VOZ C:\\empresa\\03-SERVICOS\\severino-hud\\state\\voice_cache",
+      "ERP/ROTAS/TABELAS NÃO UTILIZADOS",
+      "OUTRAS INSTALAÇÕES PRESERVADAS"
+    ]
+  }
+}

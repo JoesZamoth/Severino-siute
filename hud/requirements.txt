@@ -1,0 +1,23 @@
+# Fases 1, 2 e 3 + HoloOverlay/Globo/Voz — bibliotecas 100% gratuitas.
+# Python 3.9+ (testado em Python 3.9.13 / Windows 11)
+PySide6==6.10.3
+PySide6-WebEngine==6.10.3
+psutil>=5.9.8
+requests>=2.31.0
+tzdata>=2024.1
+feedparser==6.0.12
+# Voz: STT local no HUD; TTS ÚNICO no severino-voice (XTTS v2 via :8001)
+SpeechRecognition==3.17.0
+PyAudio==0.2.14
+comtypes>=1.4.0
+pypiwin32>=223
+# Mobile Companion (PWA Android) — servidor local e QR Code
+fastapi>=0.115.0
+uvicorn>=0.30.0
+qrcode[pil]>=8.0
+cryptography==42.0.8
+# Player nativo (Windows.Media.Control / SMTC) — opcional, com fallback
+winsdk>=1.0.0b10
+# Preparação do perfil vocal: ffmpeg no PATH ou librosa/soundfile/numpy.
+librosa>=0.10.1
+soundfile>=0.12.1

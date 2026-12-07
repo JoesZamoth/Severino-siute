@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#060B16">
+<meta name="description" content="S.E.V.E.R.I.N.O. Mobile Companion — ponte tática com a HUD local.">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/mobile-assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/mobile-assets/icon-192.png">
+<title>S.E.V.E.R.I.N.O. · MOBILE</title>
+<style>
+@font-face{font-family:Orbitron;src:url('/assets/fonts/Orbitron.ttf') format('truetype');font-display:swap}
+@font-face{font-family:JetBrainsMono;src:url('/assets/fonts/JetBrainsMono.ttf') format('truetype');font-display:swap}
+:root{
+  --bg:#060B16;--panel:rgba(6,11,22,.90);--cyan:#00F3FF;--green:#00FF88;
+  --amber:#FFAA00;--red:#FF2A55;--muted:#6E93A8;--text:#C8E6F2;--line:rgba(0,243,255,.30);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+body{font-family:JetBrainsMono,Consolas,monospace;padding-top:env(safe-area-inset-top)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+  background-image:linear-gradient(rgba(0,243,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,243,255,.16) 1px,transparent 1px);
+  background-size:28px 28px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.055;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,var(--cyan) 3px,transparent 4px)}
+button,input{font-family:inherit}
+button{cursor:pointer}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+header{flex:0 0 auto;padding:10px 14px 8px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(0,243,255,.07),transparent)}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:2px;color:var(--cyan);
+  text-shadow:0 0 12px rgba(0,243,255,.55);white-space:nowrap}
+.brand small{display:block;font-family:JetBrainsMono,monospace;font-size:7px;letter-spacing:1px;color:var(--muted);margin-top:2px}
+.spacer{flex:1}
+.chip{font-size:9px;letter-spacing:1px;padding:5px 7px;border:1px solid var(--line);color:var(--cyan);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+.chip.on{color:var(--green);border-color:rgba(0,255,136,.5)}
+.chip.off{color:var(--red);border-color:rgba(255,42,85,.5)}
+.chip.warn{color:var(--amber);border-color:rgba(255,170,0,.5)}
+#installBtn,#caBtn{display:none;background:transparent;border:1px solid var(--green);color:var(--green);
+  padding:6px 8px;font-size:9px;letter-spacing:1px;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+#caBtn{border-color:var(--amber);color:var(--amber)}
+.command-strip{display:flex;gap:6px;margin-top:9px}
+#cmdText{flex:1;min-width:0;background:rgba(6,11,22,.92);border:1px solid var(--line);color:var(--cyan);
+  padding:9px 10px;font-size:10px;outline:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+#cmdText::placeholder{color:var(--muted)}
+#cmdSend{width:48px;border:1px solid var(--cyan);background:rgba(0,243,255,.08);color:var(--cyan);font-size:14px}
+#cmdSend:active{background:rgba(0,243,255,.24)}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 12px 116px;scrollbar-width:thin}
+.tab{display:none;animation:fade .22s ease}
+.tab.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{position:relative;margin-bottom:11px;padding:12px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 0 15px rgba(0,243,255,.09),inset 0 0 20px rgba(0,243,255,.035);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.card::before{content:'';position:absolute;left:0;top:0;width:26px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.card h2{margin:0 0 9px;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:600}
+.card h2 span{float:right;font-family:JetBrainsMono,monospace;font-size:8px;color:var(--muted);letter-spacing:1px}
+.hero{display:flex;align-items:flex-end;gap:12px}
+.temp{font-family:Orbitron,sans-serif;font-size:46px;line-height:.9;color:var(--cyan);text-shadow:0 0 20px rgba(0,243,255,.55)}
+.temp sup{font-size:16px;vertical-align:top}
+.hero-meta{flex:1;min-width:0;font-size:10px;line-height:1.6}
+.muted{color:var(--muted)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.crit{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{padding:8px;border:1px solid rgba(0,243,255,.18);background:rgba(0,243,255,.025)}
+.mini b{display:block;font-family:Orbitron,sans-serif;font-size:15px;color:var(--text);margin-top:3px}
+.mini span{font-size:8px;letter-spacing:1px;color:var(--muted)}
+.bar{height:5px;margin-top:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);transition:width .4s ease}
+.bar.green i{background:var(--green);box-shadow:0 0 9px var(--green)}
+.bar.amber i{background:var(--amber);box-shadow:0 0 9px var(--amber)}
+.rain{display:flex;align-items:flex-end;gap:4px;height:38px;margin-top:8px}
+.rain i{flex:1;min-height:3px;background:linear-gradient(180deg,var(--cyan),rgba(0,243,255,.12))}
+.alert{margin-top:9px;padding:7px 8px;font-size:9px;letter-spacing:1px;border:1px solid rgba(255,170,0,.42);color:var(--amber)}
+.alert.crit{border-color:rgba(255,42,85,.5);color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(0,243,255,.10);font-size:10px}
+.row:last-child{border-bottom:0}
+.row b{color:var(--text);font-weight:400;text-align:right}
+.row .up{color:var(--green)}.row .down{color:var(--red)}
+.news{padding:9px 0;border-bottom:1px solid rgba(0,243,255,.10);font-size:10px;line-height:1.45}
+.news:last-child{border-bottom:0}
+.news time{display:block;color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:4px}
+.news.urgent{color:var(--amber)}
+.news.crit{color:var(--red)}
+.filters{display:flex;gap:6px;margin-bottom:8px}
+.filters button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 4px;font-size:8px;letter-spacing:1px}
+.filters button.on{color:var(--cyan);border-color:var(--cyan);background:rgba(0,243,255,.08)}
+#globeFrame{width:100%;height:min(52vh,430px);border:1px solid var(--line);background:#060B16;display:block}
+.node-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.node-list button{background:rgba(0,243,255,.04);border:1px solid rgba(0,243,255,.24);color:var(--text);padding:6px 8px;font-size:8px;letter-spacing:.5px}
+.node-list button:active{background:rgba(0,243,255,.2)}
+#answer{position:fixed;left:12px;right:12px;bottom:104px;z-index:20;display:none;padding:10px 12px;
+  background:rgba(6,11,22,.96);border:1px solid var(--cyan);color:var(--text);font-size:10px;line-height:1.5;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+#answer.on{display:block;animation:fade .2s ease}
+#answer b{display:block;color:var(--cyan);font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:1px;margin-bottom:4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(74px + env(safe-area-inset-bottom));
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 78px 1fr 1fr;align-items:center;
+  background:linear-gradient(180deg,rgba(6,11,22,.82),rgba(6,11,22,.98));border-top:1px solid var(--line)}
+nav button{background:transparent;border:0;color:var(--muted);font-size:8px;letter-spacing:.5px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0}
+nav button i{font-style:normal;font-size:17px;line-height:1}
+nav button.on{color:var(--cyan);text-shadow:0 0 10px rgba(0,243,255,.6)}
+#voiceBtn{width:66px;height:66px;margin-top:-22px;border-radius:50%;border:2px solid var(--cyan);
+  background:radial-gradient(circle,rgba(0,243,255,.26),rgba(6,11,22,.96) 68%);color:var(--cyan);
+  box-shadow:0 0 18px rgba(0,243,255,.38),inset 0 0 16px rgba(0,243,255,.18);
+  font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:1px;justify-content:center}
+#voiceBtn i{font-size:22px}
+#voiceBtn.listening{border-color:var(--amber);color:var(--amber);animation:pulse 1s infinite alternate}
+#voiceBtn.off{border-color:var(--muted);color:var(--muted);box-shadow:none}
+@keyframes pulse{to{box-shadow:0 0 30px rgba(255,170,0,.65)}}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:80;display:none;
+  padding:7px 12px;background:rgba(6,11,22,.96);border:1px solid var(--amber);color:var(--amber);font-size:9px;white-space:nowrap}
+#toast.on{display:block}
+@media(min-width:700px){main{max-width:720px;margin:0 auto;width:100%}header>.brand-row{max-width:720px;margin:0 auto}header>.command-strip{max-width:720px;margin:9px auto 0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand-row">
+      <div class="brand">S.E.V.E.R.I.N.O.<small>MOBILE COMPANION · HUD LOCAL</small></div>
+      <div class="spacer"></div>
+      <span id="tlsChip" class="chip">TLS…</span>
+      <span id="netChip" class="chip off">OFFLINE</span>
+      <button id="caBtn">CA</button>
+      <button id="installBtn">INSTALAR</button>
+    </div>
+    <div class="command-strip">
+      <input id="cmdText" autocomplete="off" spellcheck="false" placeholder="COMANDO / TEXTO · ENTER">
+      <button id="cmdSend" aria-label="Enviar comando">↵</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab active" id="tab-status">
+      <div class="card">
+        <h2>STATUS / CLIMA <span id="clock">--:--:--</span></h2>
+        <div class="hero">
+          <div class="temp"><span id="temp">--</span><sup>°C</sup></div>
+          <div class="hero-meta">
+            <div id="city">AGUARDANDO HUD LOCAL</div>
+            <div class="muted" id="condition">Open-Meteo · cache local</div>
+            <div class="muted" id="updated">SEM DADOS</div>
+          </div>
+        </div>
+        <div class="rain" id="rain"></div>
+        <div class="muted" style="font-size:8px;letter-spacing:1px">CHUVA · PRÓXIMAS 6 HORAS</div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="mini"><span>CPU</span><b id="cpu">--%</b><div class="bar"><i id="cpuBar" style="width:0"></i></div></div>
+          <div class="mini"><span>RAM</span><b id="ram">--%</b><div class="bar green"><i id="ramBar" style="width:0"></i></div></div>
+          <div class="mini"><span>REDE</span><b id="net">-- Mb/s</b><div class="bar amber"><i id="netBar" style="width:0"></i></div></div>
+          <div class="mini"><span>PROCESSOS</span><b id="proc">--</b><div class="muted" style="font-size:8px">núcleo local</div></div>
+        </div>
+        <div class="alert" id="alert">NENHUM ALERTA</div>
+      </div>
+      <div class="card">
+        <h2>PUBLICAÇÃO <span>SYSTEM LOG</span></h2>
+        <div id="statuses" class="muted" style="font-size:9px;line-height:1.7">Aguardando telemetria da HUD…</div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-globe">
+      <div class="card">
+        <h2>HOLO GLOBE 2.5D <span>WEBGL LOCAL</span></h2>
+        <iframe id="globeFrame" title="Globo tático" allow="fullscreen"></iframe>
+        <div class="node-list" id="nodes"></div>
+      </div>
+      <div class="card">
+        <h2>ALVO TÁTICO <span id="targetCoord">—</span></h2>
+        <div id="targetLabel" class="ok" style="font-family:Orbitron,sans-serif;font-size:12px">AGUARDANDO ALVO</div>
+        <div id="targetDetails" class="muted" style="font-size:10px;line-height:1.5;margin-top:6px">Toque em um nó ou peça: “Severino, focar em Tóquio”.</div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-radar">
+      <div class="card">
+        <h2>BOLSA <span>YAHOO FINANCE · CACHE</span></h2>
+        <div id="market"></div>
+      </div>
+      <div class="card">
+        <h2>RADAR LEIS / NOTÍCIAS <span>RSS LOCAL</span></h2>
+        <div class="filters">
+          <button class="on" data-filter="todas">TODAS</button>
+          <button data-filter="urgentes">URGENTES</button>
+          <button data-filter="leis">LEIS</button>
+        </div>
+        <div id="news"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-pc">
+      <div class="card">
+        <h2>OPENCODE <span id="ocState">EM ESPERA</span></h2>
+        <div class="grid2">
+          <div class="mini"><span>CONTEXTO</span><b id="ocContext">--%</b><div class="bar"><i id="ocBar" style="width:0"></i></div></div>
+          <div class="mini"><span>UPTIME</span><b id="ocUptime">—</b><div class="muted" style="font-size:8px">PIDs no PC</div></div>
+        </div>
+        <div class="row"><span>Processos</span><b id="ocPids">—</b></div>
+        <div class="row"><span>Último arquivo</span><b id="ocFile">—</b></div>
+      </div>
+      <div class="card">
+        <h2>PROCESSOS / PC <span id="pcCount">--</span></h2>
+        <div id="topProcesses"></div>
+        <div style="margin-top:10px;display:flex;gap:6px">
+          <button class="node-list-btn" id="describeBtn" style="flex:1;background:transparent;border:1px solid var(--line);color:var(--cyan);padding:8px;font-size:8px">DESCREVER TELA</button>
+          <button id="syncBtn" style="flex:1;background:transparent;border:1px solid var(--line);color:var(--cyan);padding:8px;font-size:8px">SINCRONIZAR</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="answer"><b>S.E.V.E.R.I.N.O.</b><span id="answerText"></span></div>
+  <nav>
+    <button data-tab="status" class="on"><i>◈</i>STATUS</button>
+    <button data-tab="globe"><i>◎</i>GLOBO</button>
+    <button id="voiceBtn"><i>🎙</i>COMANDO</button>
+    <button data-tab="radar"><i>⌁</i>RADAR</button>
+    <button data-tab="pc"><i>▤</i>PC/OC</button>
+  </nav>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var token = new URLSearchParams(location.search).get('token') || '';
+  var headers = {'Content-Type':'application/json'};
+  if (token) headers['X-Severino-Token'] = token;
+  var socket = null, latest = {}, lastTargetKey = '', currentFilter = 'todas';
+  var recognition = null, listening = false, deferredInstall = null, globeLoaded = false;
+  var answerTimer = null, toastTimer = null, reconnectTimer = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(value){
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  };
+  var text = function(value, fallback){ return esc(value == null || value === '' ? (fallback || '—') : value); };
+
+  function toast(message){
+    $('toast').textContent = message;
+    $('toast').classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $('toast').classList.remove('on'); }, 3200);
+  }
+  function showAnswer(result){
+    if (!result || !result.text) return;
+    $('answerText').textContent = result.text;
+    $('answer').classList.add('on');
+    clearTimeout(answerTimer);
+    answerTimer = setTimeout(function(){ $('answer').classList.remove('on'); }, 9000);
+  }
+  function speak(result){
+    var line = result && (result.speak || result.text);
+    if (!line) return;
+    // A mesma voz clonada XTTS v2 da HUD, servida em /api/fala.
+    // Nada de speechSynthesis: o navegador não tem outra voz.
+    try{
+      var audio = new Audio(endpoint('/api/fala?texto=' + encodeURIComponent(String(line).slice(0, 600))));
+      audio.play().catch(function(){});
+    }catch(e){}
+  }
+  function net(online){
+    $('netChip').textContent = online ? 'ONLINE' : 'OFFLINE';
+    $('netChip').className = 'chip ' + (online ? 'on' : 'off');
+  }
+  fetch('/api/info').then(function(response){ return response.json(); }).then(function(info){
+    $('tlsChip').textContent = info.https ? 'HTTPS' : 'HTTP';
+    $('tlsChip').className = 'chip ' + (info.https ? 'on' : 'warn');
+    if (info.ca_url) $('caBtn').style.display = 'block';
+    if (!window.isSecureContext) toast('Instale a CA e use HTTPS para voz/PWA');
+  }).catch(function(){});
+  $('caBtn').addEventListener('click', function(){ location.href = '/ca.pem'; });
+
+  function switchTab(name){
+    var tabs = document.querySelectorAll('.tab');
+    for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('active', tabs[i].id === 'tab-'+name);
+    var buttons = document.querySelectorAll('nav button[data-tab]');
+    for (var j=0;j<buttons.length;j++) buttons[j].classList.toggle('on', buttons[j].getAttribute('data-tab') === name);
+    if (name === 'globe' && !globeLoaded){
+      globeLoaded = true;
+      $('globeFrame').src = '/globo';
+    }
+    main.scrollTop = 0;
+    if (latest) applyTarget(latest.target, true);
+  }
+  var main = document.querySelector('main');
+  var navButtons = document.querySelectorAll('nav button[data-tab]');
+  for (var n=0;n<navButtons.length;n++){
+    navButtons[n].addEventListener('click', function(){ switchTab(this.getAttribute('data-tab')); });
+  }
+
+  function renderStatus(data){
+    var weather = data.weather || {};
+    var current = weather.current || {};
+    $('temp').textContent = current.temperature_2m == null ? '--' : Math.round(current.temperature_2m);
+    $('city').textContent = weather.city || 'PETRÓPOLIS';
+    $('condition').textContent = (weather.cached ? '(CACHE) · ' : '') + conditionText(current.weather_code);
+    $('updated').textContent = 'ATUALIZADO ' + (weather.updated || data.updated || '—');
+    var rain = (weather.rain_next || []).slice(0,6);
+    $('rain').innerHTML = rain.length ? rain.map(function(value){
+      var pct = Math.max(3, Math.min(100, Number(value)||0));
+      return '<i style="height:'+pct+'%" title="'+pct+'%"></i>';
+    }).join('') : '<i style="height:4%"></i>';
+
+    var t = data.telemetry || {};
+    setGauge('cpu', 'cpuBar', t.cpu, '%');
+    setGauge('ram', 'ramBar', t.ram_pct, '%');
+    setGauge('net', 'netBar', t.net_mbps, ' Mb/s', 10);
+    $('proc').textContent = t.process_count == null ? '--' : t.process_count;
+
+    var alerts = [];
+    if (data.alerts && data.alerts.length) alerts = data.alerts.slice();
+    if (Number(t.ram_pct||0) >= 90) alerts.push('RAM CRÍTICA ' + t.ram_pct + '%');
+    var el = $('alert');
+    el.textContent = alerts.length ? alerts.join(' · ') : 'NENHUM ALERTA';
+    el.className = 'alert' + (alerts.join(' ').toLowerCase().indexOf('crí') >= 0 ? ' crit' : '');
+
+    var statuses = data.system || {};
+    var keys = Object.keys(statuses).slice(0,12);
+    $('statuses').innerHTML = keys.length ? keys.map(function(key){
+      return '<div class="row"><span>'+esc(key)+'</span><b class="ok">'+text(statuses[key],'—')+'</b></div>';
+    }).join('') : 'Aguardando telemetria da HUD…';
+  }
+  function conditionText(code){
+    var map = {0:'CÉU LIMPO',1:'POUCO NUVENS',2:'NUBLADO',3:'NUBLADO',45:'NEBLINA',48:'NEBLINA',
+      51:'GAROA',53:'GAROA',55:'GAROA',61:'CHUVA LEVE',63:'CHUVA',65:'CHUVA FORTE',
+      80:'PANCADAS DE CHUVA',81:'PANCADAS DE CHUVA',82:'CHUVA INTENSA',95:'TROVOADA'};
+    return map[Number(code)] || 'MONITORANDO';
+  }
+  function setGauge(labelId, barId, value, suffix, max){
+    var number = Number(value);
+    var valid = isFinite(number);
+    $(labelId).textContent = (valid ? (suffix === ' Mb/s' ? number.toFixed(2) : Math.round(number)) : '--') + suffix;
+    var pct = valid ? Math.max(0, Math.min(100, number / (max || 100) * 100)) : 0;
+    $(barId).style.width = pct + '%';
+  }
+
+  function renderMarket(data){
+    var items = (data.market || {}).items || [];
+    $('market').innerHTML = items.length ? items.map(function(item){
+      var change = Number(item.change_pct);
+      var cls = change > 0 ? 'up' : (change < 0 ? 'down' : 'muted');
+      var sign = change > 0 ? '+' : '';
+      return '<div class="row"><span>'+esc(item.label||item.symbol)+'</span><b>'+text(item.price_text)+
+        ' <span class="'+cls+'">'+sign+change.toFixed(2).replace('.',',')+'%</span></b></div>';
+    }).join('') : '<div class="muted">Sem cotações. Aguardando Yahoo Finance…</div>';
+  }
+
+  function urgency(title){
+    var value = String(title||'').toLowerCase();
+    if (/urgente|alerta|morre|morte|guerra|incêndio|explosã|ataque|crise/.test(value)) return 'crit';
+    if (/tarifa|chuva|alagamento|desabamento|prisão|operação|bolsa|dólar/.test(value)) return 'urgent';
+    return '';
+  }
+  function renderNews(data){
+    var news = data.news || {};
+    var laws = data.laws || news.laws || {};
+    var items = [];
+    (news.items || []).slice(0,10).forEach(function(item){ items.push({item:item, group:'NEWS'}); });
+    (laws.items || []).slice(0,6).forEach(function(item){ items.push({item:item, group:'LEIS'}); });
+    if (currentFilter === 'urgentes') items = items.filter(function(entry){ return !!urgency(entry.item.title); });
+    if (currentFilter === 'leis') items = items.filter(function(entry){ return entry.group === 'LEIS'; });
+    $('news').innerHTML = items.length ? items.slice(0,14).map(function(entry){
+      var item = entry.item, cls = urgency(item.title);
+      return '<div class="news '+cls+'"><span class="warn">['+entry.group+']</span> '+text(item.title)+
+        '<time>'+esc(item.source||'RSS')+' · '+text(item.published,'AGORA')+'</time></div>';
+    }).join('') : '<div class="muted">Nenhuma manchete neste filtro.</div>';
+  }
+  var filterButtons = document.querySelectorAll('.filters button');
+  for (var f=0;f<filterButtons.length;f++){
+    filterButtons[f].addEventListener('click', function(){
+      currentFilter = this.getAttribute('data-filter');
+      for (var k=0;k<filterButtons.length;k++) filterButtons[k].classList.toggle('on', filterButtons[k] === this);
+      renderNews(latest);
+    });
+  }
+
+  function renderPC(data){
+    var oc = data.opencode || {};
+    $('ocState').textContent = oc.active ? 'ATIVO' : 'EM ESPERA';
+    $('ocState').className = oc.active ? 'ok' : 'muted';
+    $('ocContext').textContent = (oc.context_pct == null ? '--' : Math.round(oc.context_pct)) + '%';
+    $('ocBar').style.width = Math.max(0, Math.min(100, Number(oc.context_pct||0))) + '%';
+    $('ocUptime').textContent = oc.uptime || '—';
+    $('ocPids').textContent = (oc.pids||[]).length ? (oc.pids||[]).join(', ') : '—';
+    $('ocFile').textContent = oc.last_file || '—';
+    var top = (data.telemetry || {}).top_cpu || [];
+    $('pcCount').textContent = (data.telemetry || {}).process_count == null ? '--' : data.telemetry.process_count;
+    $('topProcesses').innerHTML = top.length ? top.slice(0,5).map(function(proc){
+      return '<div class="row"><span>'+esc(proc.name)+'</span><b>'+Number(proc.cpu||0).toFixed(1).replace('.',',')+'% · '+
+        Number(proc.rss_mb||0).toFixed(0)+' MB</b></div>';
+    }).join('') : '<div class="muted">Sem amostra de processos.</div>';
+  }
+
+  function applyTarget(target, force){
+    if (!target || !target.lat && !target.latitude) return;
+    var lat = target.lat != null ? target.lat : target.latitude;
+    var lng = target.lng != null ? target.lng : (target.lon != null ? target.lon : target.longitude);
+    var key = [lat,lng,target.label].join('|');
+    if (!force && key === lastTargetKey) return;
+    lastTargetKey = key;
+    $('targetLabel').textContent = target.label || 'ALVO';
+    $('targetDetails').textContent = target.details || 'Alvo sincronizado com a HUD local.';
+    $('targetCoord').textContent = 'LAT ' + Number(lat).toFixed(3) + ' · LON ' + Number(lng).toFixed(3);
+    var frame = $('globeFrame');
+    if (frame.contentWindow && typeof frame.contentWindow.severinoFly === 'function'){
+      frame.contentWindow.severinoFly(lat, lng, target.label||'ALVO', target.details||'', target.level||'info');
+    }
+  }
+  function renderNodes(data){
+    var nodes = data.nodes || [];
+    $('nodes').innerHTML = nodes.length ? nodes.slice(0,10).map(function(node){
+      return '<button data-city="'+esc(node.city||'ALVO')+'">'+esc(node.city||'ALVO')+' · '+esc(node.code||'')+'</button>';
+    }).join('') : '<span class="muted">Sem nós geográficos na última edição.</span>';
+    var buttons = $('nodes').querySelectorAll('button');
+    for (var i=0;i<buttons.length;i++){
+      buttons[i].addEventListener('click', function(){
+        sendCommand('Severino, focar em ' + this.getAttribute('data-city'), false);
+      });
+    }
+  }
+  function render(data){
+    if (!data || typeof data !== 'object') return;
+    latest = data;
+    $('clock').textContent = new Date().toLocaleTimeString('pt-BR');
+    renderStatus(data);
+    renderMarket(data);
+    renderNews(data);
+    renderPC(data);
+    applyTarget(data.target, false);
+    if (data.nodes) renderNodes(data);
+  }
+
+  function endpoint(path){
+    return path + (path.indexOf('?') >= 0 ? '&' : '?') + 'token=' + encodeURIComponent(token);
+  }
+  function wsEndpoint(){
+    var scheme = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    return scheme + location.host + '/ws?token=' + encodeURIComponent(token);
+  }
+  function connect(){
+    try{
+      socket = new WebSocket(wsEndpoint());
+      socket.onopen = function(){ net(true); };
+      socket.onmessage = function(event){
+        var message;
+        try{ message = JSON.parse(event.data); }catch(e){ return; }
+        if (message.type === 'snapshot') render(message.data);
+        if (message.type === 'answer'){ showAnswer(message.data); if (message.data && message.data.text) speak(message.data); }
+        if (message.type === 'pong') net(true);
+      };
+      socket.onclose = function(){ net(false); clearTimeout(reconnectTimer); reconnectTimer = setTimeout(connect, 3000); };
+      socket.onerror = function(){ try{ socket.close(); }catch(e){} };
+    }catch(e){
+      net(false);
+      clearTimeout(reconnectTimer);
+      reconnectTimer = setTimeout(connect, 4000);
+    }
+  }
+  function poll(){
+    fetch(endpoint('/api/status'), {headers:headers})
+      .then(function(response){ if(!response.ok) throw new Error('status'); return response.json(); })
+      .then(function(data){ net(true); render(data); })
+      .catch(function(){ if(!socket || socket.readyState !== 1) net(false); });
+  }
+  function sendCommand(command, say){
+    var value = String(command||'').trim();
+    if (!value) return;
+    $('cmdText').value = '';
+    showAnswer({text:'PROCESSANDO: ' + value});
+    fetch('/api/comando', {
+      method:'POST', headers:headers,
+      body:JSON.stringify({text:value, speak:false})
+    }).then(function(response){
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      return response.json();
+    }).then(function(result){
+      showAnswer(result);
+      if (say) speak(result);
+      poll();
+    }).catch(function(error){ showAnswer({text:'FALHA NA PONTE LOCAL · '+error.message}); });
+  }
+  $('cmdSend').addEventListener('click', function(){ sendCommand($('cmdText').value, false); });
+  $('cmdText').addEventListener('keydown', function(event){
+    if (event.key === 'Enter') sendCommand(this.value, false);
+  });
+  $('describeBtn').addEventListener('click', function(){ sendCommand('Severino, descreva a tela', true); });
+  $('syncBtn').addEventListener('click', function(){ poll(); toast('Sincronizado com a HUD local'); });
+  $('globeFrame').addEventListener('load', function(){ applyTarget(latest.target, true); });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){
+    $('voiceBtn').classList.add('off');
+    $('voiceBtn').title = 'Web Speech indisponível — use o campo de texto';
+  }else{
+    recognition = new SR();
+    recognition.lang = 'pt-BR';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = function(){ listening = true; $('voiceBtn').classList.add('listening'); };
+    recognition.onend = function(){ listening = false; $('voiceBtn').classList.remove('listening'); };
+    recognition.onerror = function(event){ toast('VOZ: ' + (event.error||'falha')); };
+    recognition.onresult = function(event){
+      var transcript = event.results[0][0].transcript;
+      $('cmdText').value = transcript;
+      sendCommand(transcript, true);
+    };
+  }
+  $('voiceBtn').addEventListener('click', function(){
+    if (!recognition){ $('cmdText').focus(); toast('Use o comando de texto neste navegador'); return; }
+    if (listening){ try{ recognition.stop(); }catch(e){} return; }
+    try{ recognition.start(); }catch(e){ toast('Microfone ocupado'); }
+  });
+
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault(); deferredInstall = event; $('installBtn').style.display = 'block';
+  });
+  $('installBtn').addEventListener('click', function(){
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall = null;
+    $('installBtn').style.display = 'none';
+  });
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){
+    $('installBtn').style.display = 'none';
+  }
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  }
+
+  var shortcuts = {
+    radar:'Severino, abrir radar de chuva',
+    mercado:'Severino, abrir gráfico da bolsa',
+    globo:'Severino, abrir globo',
+    pc:'Severino, descreva a tela'
+  };
+  var shortcut = new URLSearchParams(location.search).get('cmd');
+  if (shortcut && shortcuts[shortcut]){
+    if (shortcut === 'globo') switchTab('globe');
+    if (shortcut === 'mercado' || shortcut === 'radar') switchTab('radar');
+    if (shortcut === 'pc') switchTab('pc');
+    setTimeout(function(){ sendCommand(shortcuts[shortcut], false); }, 900);
+  }
+
+  connect();
+  poll();
+  setInterval(poll, 4000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="severino-token" content="__TOKEN__" />
+    <meta name="theme-color" content="#1d1f1c" />
+    <title>S.E.V.E.R.I.N.O. — Estação PC</title>
+    <link rel="stylesheet" href="/static/pc.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <span class="sigil">S</span>
+          <div>
+            <h1>S.E.V.E.R.I.N.O.</h1>
+            <p>Estação PC · exclusiva, fora do canal público</p>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge" id="badge-model">qwen2.5:3b</span>
+          <span class="badge" id="badge-operator">modo operador: Off</span>
+          <span class="badge badge-ok" id="badge-service">conectado</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="chat" id="chat" aria-live="polite">
+          <div class="msg assistant">
+            <b>Severino</b>
+            <p>Tô na área, chefia. O que a gente resolve agora?</p>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="card">
+            <h2>Pendências</h2>
+            <div id="pending">Nenhuma ação aguardando confirmação.</div>
+          </div>
+          <div class="card">
+            <h2>Memória</h2>
+            <div id="memory">Carregando…</div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <textarea id="input" rows="2" placeholder="Manda o comando, chefia…"></textarea>
+        <div class="controls">
+          <button id="send" class="primary">Enviar</button>
+          <button id="operator">Ativar modo operador</button>
+          <button id="voice">Voz: ligada</button>
+          <button id="refresh" class="ghost">Atualizar</button>
+        </div>
+        <p class="hint">Ctrl+Enter envia. Ações externas sempre pedem confirmação.</p>
+      </footer>
+    </div>
+    <script src="/static/pc.js"></script>
+  </body>
+</html>

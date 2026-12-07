@@ -1,0 +1,6 @@
+2026/11/25-19:05:58.327 8fc Creating DB C:\empresa\03-SERVICOS\severino-hud\state\webprofile\IndexedDB\https_www.windy.com_0.indexeddb.leveldb since it was missing.
+2026/11/25-19:05:58.342 8fc Reusing MANIFEST C:\empresa\03-SERVICOS\severino-hud\state\webprofile\IndexedDB\https_www.windy.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/25-19:52:19.339 8fc Level-0 table #5: started
+2026/11/25-19:52:19.344 8fc Level-0 table #5: 7332 bytes OK
+2026/11/25-19:52:19.346 8fc Delete type=0 #3
+2026/11/25-19:52:19.346 8fc Manual compaction at level-0 from (begin) .. (end); will stop at (end)

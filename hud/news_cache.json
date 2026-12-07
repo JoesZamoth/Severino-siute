@@ -1,0 +1,128 @@
+{
+  "edition": "07/12/2026",
+  "edition_link": "https://thenewscc.beehiiv.com/p/07-12-2026",
+  "published": "07/12 09:02",
+  "intro": "bom dia. é segunda-feira, e seu jornal favorito acaba de chegar. levante da cama, lave o rosto e faça um bom café — sem açúcar — para acompanhar a leitura. boa semana!",
+  "summary": "bom dia. é segunda-feira, e seu jornal favorito acaba de chegar. levante da cama, lave o rosto e faça um bom café — sem açúcar — para acompanhar a leitura. boa semana! | Destaques: A conta das penas do 8/1 mudou; O mundo não tirou folga no fim de semana; Palmeiras vence a primeira final única da história da Copa do Brasil",
+  "highlights": [
+    {
+      "section": "BRASIL",
+      "title": "A conta das penas do 8/1 mudou",
+      "summary": "O STF formou maioria ontem para validar a Lei da Dosimetria. Ela pode reduzir as penas de Bolsonaro e de outros 454 condenados pela trama golpista e pelo 8 de janeiro. Por que isso importa? É o próprio STF…",
+      "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-forma-maioria-favor-da-lei-da-dosimetria?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02"
+    },
+    {
+      "section": "MUNDO",
+      "title": "O mundo não tirou folga no fim de semana",
+      "summary": "Milei x Lula, novo round. Milei disse nas redes que Lula abraçou quem pôs duas bombas na Argentina, provável referência aos atentados dos anos 1990 em Buenos Aires atribuídos ao Irã. O pano de fundo é o racha…",
+      "link": "https://sbtnews.sbt.com.br/noticia/mundo/milei-volta-a-atacar-lula-em-meio-a-racha-no-mercosul?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02"
+    },
+    {
+      "section": "NEGÓCIOS",
+      "title": "Palmeiras vence a primeira final única da história da Copa do Brasil",
+      "summary": "Depois do título da Libertadores, o Palmeiras é o grande campeão da Copa do Brasil 2026 , tendo vencido o Grêmio por 2 a 1 ontem . O título é o penta do Verdão na Copa, que iguala Flamengo e o próprio Grêmio…",
+      "link": "https://sbtnews.sbt.com.br/noticia/brasil/palmeiras-vence-gremio-e-e-campeao-da-copa-do-brasil?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02"
+    },
+    {
+      "section": "TECNOLOGIA",
+      "title": "O X virou o app do “só mais um post”",
+      "summary": "Entre as grandes redes sociais, o X é a única em que os americanos estão passando bem mais tempo em 2026. Em outros mercados, já há indícios de um movimento similar, ainda que em ritmo menor. Segundo a Sensor…",
+      "link": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02"
+    },
+    {
+      "section": "ECONOMIA",
+      "title": "Wall Street não vai dormir mais",
+      "summary": "Algumas das ações americanas agora são negociadas 23 horas por dia, de domingo a sexta . Entram no modelo a Nasdaq , casa das BIG TECHs como Nvidia, Apple e Amazon, e a NYSE Arca , braço eletrônico da Bolsa de…",
+      "link": "https://www.nasdaq.com/23-5-trading?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02"
+    }
+  ],
+  "ok": true,
+  "demo": false,
+  "items": [
+    {
+      "source": "THE NEWS · BRASIL",
+      "title": "A conta das penas do 8/1 mudou",
+      "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-forma-maioria-favor-da-lei-da-dosimetria?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02",
+      "summary": "O STF formou maioria ontem para validar a Lei da Dosimetria. Ela pode reduzir as penas de Bolsonaro e de outros 454 condenados pela trama golpista e pelo 8 de janeiro. Por que isso importa? É o próprio STF…"
+    },
+    {
+      "source": "THE NEWS · MUNDO",
+      "title": "O mundo não tirou folga no fim de semana",
+      "link": "https://sbtnews.sbt.com.br/noticia/mundo/milei-volta-a-atacar-lula-em-meio-a-racha-no-mercosul?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02",
+      "summary": "Milei x Lula, novo round. Milei disse nas redes que Lula abraçou quem pôs duas bombas na Argentina, provável referência aos atentados dos anos 1990 em Buenos Aires atribuídos ao Irã. O pano de fundo é o racha…"
+    },
+    {
+      "source": "THE NEWS · NEGÓCIOS",
+      "title": "Palmeiras vence a primeira final única da história da Copa do Brasil",
+      "link": "https://sbtnews.sbt.com.br/noticia/brasil/palmeiras-vence-gremio-e-e-campeao-da-copa-do-brasil?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02",
+      "summary": "Depois do título da Libertadores, o Palmeiras é o grande campeão da Copa do Brasil 2026 , tendo vencido o Grêmio por 2 a 1 ontem . O título é o penta do Verdão na Copa, que iguala Flamengo e o próprio Grêmio…"
+    },
+    {
+      "source": "THE NEWS · TECNOLOGIA",
+      "title": "O X virou o app do “só mais um post”",
+      "link": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02",
+      "summary": "Entre as grandes redes sociais, o X é a única em que os americanos estão passando bem mais tempo em 2026. Em outros mercados, já há indícios de um movimento similar, ainda que em ritmo menor. Segundo a Sensor…"
+    },
+    {
+      "source": "THE NEWS · ECONOMIA",
+      "title": "Wall Street não vai dormir mais",
+      "link": "https://www.nasdaq.com/23-5-trading?utm_source=the_news&utm_medium=newsletter&utm_campaign=07-12-2026",
+      "published": "07/12 09:02",
+      "summary": "Algumas das ações americanas agora são negociadas 23 horas por dia, de domingo a sexta . Entram no modelo a Nasdaq , casa das BIG TECHs como Nvidia, Apple e Amazon, e a NYSE Arca , braço eletrônico da Bolsa de…"
+    }
+  ],
+  "updated": "09:37:25",
+  "cached": false,
+  "feed": "https://rss.beehiiv.com/feeds/j9teVW9Qmi.xml",
+  "nodes": [
+    {
+      "code": "BR",
+      "country": "Brasil",
+      "city": "Brasília",
+      "lat": -15.79,
+      "lon": -47.88,
+      "title": "A conta das penas do 8/1 mudou"
+    },
+    {
+      "code": "BR",
+      "country": "Brasil",
+      "city": "Brasília",
+      "lat": -15.79,
+      "lon": -47.88,
+      "title": "O mundo não tirou folga no fim de semana"
+    },
+    {
+      "code": "BR",
+      "country": "Brasil",
+      "city": "Brasília",
+      "lat": -15.79,
+      "lon": -47.88,
+      "title": "Palmeiras vence a primeira final única da história da Copa do Brasil"
+    },
+    {
+      "code": "BR",
+      "country": "Brasil",
+      "city": "Brasília",
+      "lat": -15.79,
+      "lon": -47.88,
+      "title": "O X virou o app do “só mais um post”"
+    },
+    {
+      "code": "US",
+      "country": "Estados Unidos",
+      "city": "Washington",
+      "lat": 38.91,
+      "lon": -77.04,
+      "title": "Wall Street não vai dormir mais"
+    }
+  ]
+}

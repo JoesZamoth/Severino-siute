@@ -1,0 +1,49 @@
+[1432:3168:1127/153145.506:ERROR:direct_composition_support.cc(1122)] QueryInterface to IDCompositionDevice4 failed: Não há suporte para esta interface (0x80004002)
+Traceback (most recent call last):
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\hud_window.py", line 522, in _on_card_clicked
+    self._open_card_overlay(card)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\hud_window.py", line 511, in _open_card_overlay
+    self.overlay.show_at(kind, self._overlay_data(), tab=tab)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\holo_overlay.py", line 401, in show_at
+    builder(data)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\holo_overlay.py", line 594, in _build_generic
+    json.dumps(data, ensure_ascii=False, indent=2)[:6000]))
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\__init__.py", line 234, in dumps
+    return cls(
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
+Traceback (most recent call last):
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\hud_window.py", line 522, in _on_card_clicked
+    self._open_card_overlay(card)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\hud_window.py", line 511, in _open_card_overlay
+    self.overlay.show_at(kind, self._overlay_data(), tab=tab)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\holo_overlay.py", line 401, in show_at
+    builder(data)
+  File "C:\empresa\03-SERVICOS\severino-hud\app\widgets\holo_overlay.py", line 594, in _build_generic
+    json.dumps(data, ensure_ascii=False, indent=2)[:6000]))
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\__init__.py", line 234, in dumps
+    return cls(
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "C:\Users\Win\AppData\Local\Programs\Python\Python39\lib\json\encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
