@@ -1,5 +1,12 @@
-"""Identidade visual: paleta, fontes e folha de estilo da HUD."""
+"""Identidade visual: paleta, fontes e folha de estilo da HUD.
 
+Fontes maiores (dez/2026): corpo padrão 11pt, título/display 18pt e
+pequenas 9pt — antes eram 9pt/14pt/7pt, ilegíveis em tela cheia. Todo
+``font-size: Npt`` do QSS passa por ``scaled_size()`` (antes só o 9pt
+era corrigido e os 8pt ficavam fixos).
+"""
+
+import re
 from pathlib import Path
 
 from PySide6.QtGui import QColor, QFont, QFontDatabase
@@ -58,18 +65,33 @@ def init_fonts():
         QFontDatabase.addApplicationFont(str(path))
 
 
-def mono(size=9, bold=False):
+def mono(size=11, bold=False):
     font = QFont(MONO_FAMILY, scaled_size(size))
     font.setBold(bold)
     font.setStyleHint(QFont.Monospace)
     return font
 
 
-def display(size=14, bold=True):
+def display(size=18, bold=True):
     font = QFont(DISPLAY_FAMILY, scaled_size(size))
     font.setBold(bold)
     font.setStyleHint(QFont.SansSerif)
     return font
+
+
+def body(size=None):
+    """Fonte de corpo: padrão 11pt (config ``fonts.body_pt``)."""
+    return mono(11 if size is None else size)
+
+
+def title(size=None):
+    """Fonte de título: padrão 18pt (config ``fonts.title_pt``)."""
+    return display(18 if size is None else size)
+
+
+def small(size=None):
+    """Fonte pequena (rótulos/legendas): padrão 9pt (config ``fonts.small_pt``)."""
+    return mono(9 if size is None else size)
 
 
 def color(name, alpha=255):
@@ -161,5 +183,9 @@ def stylesheet():
         PANEL, LINE, PANEL, TEXT, LINE, MONO_FAMILY, LINE, MONO_FAMILY,
         LINE, CYAN, LINE, LINE, CYAN, LINE,
     )
-    sheet = sheet.replace("font-size: 9pt", "font-size: %spt" % scaled_size(9))
+    # Fontes maiores (dez/2026): todo "Npt" do QSS passa por scaled_size().
+    # Antes só o 9pt era corrigido (e nem existia no sheet) e os 8pt de
+    # cardCollapse/drawerToggle ficavam fixos, ignorando ui_scale.
+    sheet = re.sub(r"font-size:\s*(\d+)pt",
+                   lambda m: "font-size: %spt" % scaled_size(int(m.group(1))), sheet)
     return ui_scale.patch_stylesheet(sheet)
