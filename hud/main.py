@@ -70,9 +70,12 @@ def main():
     app.setOrganizationName(APP_ID)
 
     config = Config()
-    theme.set_scale(config.get("window.ui_scale", 1.0))
+    # Fontes maiores (dez/2026): fonts.ui_scale tem prioridade; sem ele,
+    # vale window.ui_scale. O corpo usa fonts.body_pt (padrão 11pt).
+    theme.set_scale(config.get("fonts.ui_scale",
+                              config.get("window.ui_scale", 1.25)))
     theme.init_fonts()
-    app.setFont(theme.mono(9))
+    app.setFont(theme.mono(int(config.get("fonts.body_pt", 11))))
     app.setStyleSheet(theme.stylesheet())
 
     bus = LogBus()
