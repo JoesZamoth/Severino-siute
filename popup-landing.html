@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Exclusiva - E-book Gratuito!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"> <!-- Manter Montserrat se for usado pelo Follow.it -->
+    <style>
+        /* Estilos gerais para o corpo da página */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5; /* Um fundo suave para a página */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Garante que o corpo ocupe toda a altura da viewport */
+            box-sizing: border-box;
+            overflow: hidden; /* Esconde barras de rolagem se o popup for o único conteúdo */
+        }
+
+        /* Estilos do Popup */
+        #popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex; /* O popup será visível por padrão nesta página */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease;
+        }
+        #popup-box {
+            background: #ffffff; /* Cor de fundo do popup */
+            padding: 40px; /* Aumentado o padding para mais espaço interno */
+            border-radius: 15px; /* Ligeiramente mais arredondado */
+            max-width: 480px; /* Aumentado a largura máxima */
+            width: 90%; /* Largura responsiva */
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Sombra mais suave */
+            position: relative;
+            border: none; /* Removida a borda geral, vamos usar a borda esquerda para destaque */
+            border-left: 8px solid #2F7034; /* Borda esquerda mais proeminente */
+            animation: slideUp 0.5s ease;
+            box-sizing: border-box; /* Garante que padding e border não aumentem o tamanho total */
+        }
+        #popup-box h2 {
+            font-size: 2rem; /* Título maior e mais impactante */
+            color: #2F7034;
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .ebook-received {
+            margin-bottom: 25px; /* Mais espaço abaixo do preview do e-book */
+        }
+        .ebook-icon-large {
+            font-size: 4.5rem; /* Ícone maior */
+            margin-bottom: 15px;
+            color: #2F7034; /* Cor do ícone */
+        }
+        .ebook-received h3 {
+            color: #2F7034;
+            margin-bottom: 8px;
+            font-size: 1.4rem; /* Título secundário maior */
+            font-weight: 600;
+        }
+        .ebook-received p {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+        #download-ebook-link { /* Estilo específico para o link de download */
+            display: inline-block;
+            background: linear-gradient(135deg, #2F7034 0%, #65A765 100%);
+            color: white;
+            padding: 15px 35px; /* Aumentado o padding */
+            border-radius: 10px; /* Ligeiramente menos arredondado para um aspeto mais sólido */
+            text-decoration: none;
+            font-weight: 700; /* Mais negrito */
+            font-size: 1.15rem; /* Texto maior */
+            transition: all 0.3s ease;
+            margin-top: 20px; /* Mais espaço acima */
+            box-shadow: 0 4px 10px rgba(47, 112, 52, 0.3); /* Sombra para o botão */
+        }
+        #download-ebook-link:hover {
+            background: linear-gradient(135deg, #65A765 0%, #2F7034 100%);
+            transform: translateY(-3px); /* Efeito de "levantar" mais pronunciado */
+            box-shadow: 0 8px 20px rgba(47, 112, 52, 0.5);
+        }
+        #close-popup {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px; /* Ícone de fechar maior */
+            color: #888; /* Cor mais suave */
+            cursor: pointer;
+            transition: color 0.3s ease;
+            line-height: 1;
+        }
+        #close-popup:hover {
+            color: #e74c3c; /* Vermelho mais vibrante ao passar o rato */
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.01); } /* Pulsação mais subtil */
+        }
+
+        /* Estilos do Formulário (Integrando o novo CSS do Follow.it) */
+        .followit--follow-form-container {
+            width: 100%;
+            margin-top: 25px; /* Mais espaço acima do formulário */
+        }
+        /* Estilos do Follow.it Embed - SOBRESCRITOS E AJUSTADOS */
+        /* Estes seletores específicos com [attr-a] são do código de incorporação do Follow.it */
+        /* Usamos [data-v-a750b30b] para ser mais específico e sobrescrever os estilos inline */
+        .followit--follow-form-container[data-v-a750b30b] .form-preview { 
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            margin-top: 0 !important; /* Ajustado para 0, pois o container já tem margin-top */
+            padding: clamp(17px, 5%, 40px) clamp(17px, 7%, 50px) !important;
+            max-width: none !important;
+            border-radius: 6px !important;
+            box-shadow: 0 5px 25px rgba(34, 60, 47, 0.1) !important; /* Sombra mais suave */
+            background-color: #ffffff !important; /* Fundo branco para o preview */
+            border: 1px solid #e9e8e8 !important; /* Borda suave para o preview */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview,
+        .followit--follow-form-container[data-v-a750b30b] .form-preview *{
+            box-sizing: border-box !important;
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-heading {
+            width: 100% !important;
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-heading h5{
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            font-family: 'Poppins', sans-serif !important; /* Força Poppins */
+            font-weight: 600 !important; /* Mais negrito */
+            color: #2F7034 !important; /* Cor do tema */
+            font-size: 1.2rem !important; /* Tamanho maior */
+            text-align: center !important;
+            text-transform: none !important; /* Garante que não há transformação de texto */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-input-field {
+            width: 100% !important;
+            margin-top: 0 !important; /* Remove margem padrão */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-input-field input[type="email"] {
+            width: calc(100% - 24px) !important; /* Ajusta largura para padding */
+            padding: 14px 12px !important; /* Aumenta padding */
+            border: 1px solid #ccc !important; /* Borda mais suave */
+            border-radius: 8px !important;
+            font-family: 'Poppins', sans-serif !important; /* Força Poppins */
+            font-size: 1rem !important;
+            color: #333 !important;
+            background-color: #f9f9f9 !important; /* Fundo ligeiramente cinza */
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08) !important; /* Sombra interna sutil */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            text-align: left !important; /* Alinhamento do texto no campo */
+            text-transform: none !important; /* Garante que não há transformação de texto */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-input-field input[type="email"]:focus {
+            border-color: #2F7034 !important;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08), 0 0 5px rgba(47, 112, 52, 0.2) !important;
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-submit-button {
+            width: 100% !important;
+            margin-top: 15px !important; /* Mais espaço acima do botão */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-submit-button button {
+            width: 100% !important;
+            height: 50px !important; /* Altura maior para o botão */
+            border: 0 !important;
+            border-radius: 8px !important; /* Ajustado para 8px */
+            line-height: normal !important; /* Ajustado para alinhar o texto */
+            font-family: 'Poppins', sans-serif !important; /* Força Poppins */
+            font-weight: 700 !important; /* Mais negrito */
+            font-size: 1.15rem !important; /* Tamanho maior */
+            background: linear-gradient(135deg, #2F7034 0%, #65A765 100%) !important; /* Gradiente do tema */
+            color: #fff !important;
+            box-shadow: 0 4px 10px rgba(47, 112, 52, 0.3); /* Sombra para o botão */
+            transition: all 0.3s ease;
+            text-align: center !important; /* Alinhamento do texto no botão */
+            text-transform: none !important; /* Garante que não há transformação de texto */
+        }
+        .followit--follow-form-container[data-v-a750b30b] .form-preview .preview-submit-button button:hover {
+            cursor: pointer !important;
+            background: linear-gradient(135deg, #65A765 0%, #2F7034 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(47, 112, 52, 0.4);
+        }
+        
+        .powered-by-line {
+            margin-top: 20px !important; /* Mais espaço acima */
+            display: flex !important; /* Usar flex para centrar a imagem */
+            justify-content: center !important; /* Centrar horizontalmente */
+            align-items: center !important; /* Centrar verticalmente */
+            color: #999 !important; /* Cor mais suave */
+            font-family: 'Poppins', sans-serif !important; /* Força Poppins */
+            font-size: 0.8rem !important; /* Ligeiramente maior */
+            font-weight: 400 !important;
+            line-height: normal !important; /* Ajustado para normal */
+            text-align: center !important;
+            text-decoration: none !important;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        .powered-by-line:hover {
+            opacity: 1;
+        }
+        .powered-by-line img {
+            margin-left: 8px !important; /* Mais espaço entre texto e logo */
+            height: 1.2em !important; /* Ícone do Follow.it ligeiramente maior */
+            max-height: 1.2em !important;
+            vertical-align: middle !important;
+        }
+        .privacy-info {
+            margin-top: 25px; /* Mais espaço acima */
+            padding-top: 20px;
+            border-top: 1px solid rgba(47, 112, 52, 0.1);
+        }
+        .privacy-info small {
+            color: #777;
+            font-size: 0.8rem; /* Ligeiramente maior */
+            line-height: 1.4;
+        }
+
+        /* Estilos do Success Message (barra de notificação) */
+        #success-message {
+            display: none;
+            margin-top: 25px; /* Mais espaço acima */
+            color: #2F7034;
+            font-weight: bold;
+            background: rgba(47, 112, 52, 0.1);
+            padding: 15px; /* Mais padding */
+            border-radius: 8px;
+            border: 1px solid rgba(47, 112, 52, 0.3);
+            text-align: center;
+            font-size: 1rem; /* Ligeiramente maior */
+        }
+        
+        /* Responsividade */
+        @media (max-width: 600px) {
+            #popup-box {
+                padding: 30px; /* Reduzir padding em mobile */
+            }
+            #popup-box h2 {
+                font-size: 1.7rem;
+            }
+            .ebook-icon-large {
+                font-size: 4rem;
+            }
+            .ebook-received h3 {
+                font-size: 1.2rem;
+            }
+            /* Ajustes para o formulário em mobile */
+            .followit--follow-form-container .preview-input-field input[type="email"] {
+                width: calc(100% - 30px) !important; /* Ocupa toda a largura em mobile */
+                padding: 12px 15px !important; /* Padding ajustado */
+                min-width: unset !important;
+                margin-bottom: 10px;
+            }
+            .followit--follow-form-container .preview-submit-button button {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Popup de E-book -->
+    <div id='popup-overlay'>
+        <div id='popup-box'>
+            <span id='close-popup'>&#215;</span>
+
+            <!-- Conteúdo do popup antes da inscrição -->
+            <div id="initial-popup-content">
+                <h2>Assine e Receba seu E-book!</h2>
+                <div class='ebook-received'>
+                    <div class='ebook-icon-large'>📘</div>
+                    <h3>Checklist Definitivo de Conformidade para Startups</h3>
+                    <p>Inscreva-se na nossa newsletter para receber este e-book exclusivo e manter-se atualizado com as melhores práticas!</p>
+                </div>
+                
+                <!-- Formulário Follow.it oficial -->
+                <div class="followit--follow-form-container" style="margin-top: 20px;">
+                    <form data-v-a750b30b="" action="https://follow.it/ecoestatus?leanpub" method="get" target="_blank" id="followit-form-new">
+                        <div data-v-a750b30b="" class="form-preview" style="background-color: rgb(255, 255, 255); position: relative; border-style: solid; border-width: 1px; border-color: rgb(204, 204, 204);">
+                            <div data-v-a750b30b="" class="preview-heading">
+                                <h5 data-v-a750b30b="" style="font-family: Arial; font-weight: bold; color: rgb(0, 0, 0); font-size: 16px; text-align: center; text-transform: none !important;">Get new posts by email:</h5>
+                            </div>
+                            <div data-v-a750b30b="" class="preview-input-field">
+                                <input data-v-a750b30b="" type="email" name="email" required="" placeholder="Enter your email" spellcheck="false" style="font-family: Arial; font-weight: normal; color: rgb(0, 0, 0); font-size: 14px; text-align: center; background-color: rgb(255, 255, 255); text-transform: none !important;">
+                            </div>
+                            <div data-v-a750b30b="" class="preview-submit-button">
+                                <button data-v-a750b30b="" type="submit" style="font-family: Arial; font-weight: bold; color: rgb(255, 255, 255); font-size: 16px; text-align: center; background-color: rgb(0, 0, 0); text-transform: none !important;">Subscribe</button>
+                            </div>
+                        </div>
+                    </form>
+                    <a href="https://follow.it" class="powered-by-line">Powered by <img src="https://follow.it/images/colored-logo.svg" alt="follow.it" height="17px"/></a>
+                </div>
+                <div id='initial-privacy-info' class='privacy-info'>
+                    <small>📧 Respeitamos sua privacidade. Você pode cancelar a inscrição a qualquer momento.</small>
+                </div>
+            </div>
+
+            <!-- Conteúdo do popup após a inscrição (inicialmente oculto) -->
+            <div id="subscribed-popup-content" style="display: none;">
+                <h2>🎉 Parabéns!</h2>
+                <div class='ebook-received'>
+                    <div class='ebook-icon-large'>📘</div>
+                    <h3>Seu E-book Está Pronto!</h3>
+                    <p><strong>Checklist Definitivo de Conformidade para Startups</strong></p>
+                    <p>Obrigado por se inscrever! <strong>Verifique seu e-mail para confirmar a inscrição</strong> e baixar seu e-book:</p>
+                </div>
+                <a href='https://www.dropbox.com/scl/fi/iisv20zu06p7fsmjrypxj/conformidade_estrategica_startups_ebook_final_com_.pdf?rlkey=b30thfti92i0uz8fvbcvyqyl6&st=btgyo14u&dl=0' target='_blank' id="download-ebook-link">🔽 Baixar E-book Agora</a>
+                <div id='subscribed-privacy-info' class='privacy-info'>
+                    <small>📧 Respeitamos sua privacidade. Você pode cancelar a inscrição a qualquer momento.</small>
+                </div>
+            </div>
+
+            <!-- Barra de mensagem de sucesso/erro (visível em ambos os estados) -->
+            <div id='success-message'>
+                <!-- A mensagem será atualizada dinamicamente aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const popupOverlay = document.getElementById('popup-overlay');
+            const closePopupButton = document.getElementById('close-popup');
+            const followitFormNew = document.getElementById('followit-form-new'); // Novo ID para o formulário
+            const successMessage = document.getElementById('success-message');
+            const userEmailInput = followitFormNew.querySelector('input[type="email"]'); // Definido corretamente
+            const subscribeBtn = followitFormNew.querySelector('button[type="submit"]'); // Definido corretamente
+
+            const initialPopupContent = document.getElementById('initial-popup-content');
+            const subscribedPopupContent = document.getElementById('subscribed-popup-content');
+            const downloadLink = document.getElementById('download-ebook-link');
+
+            // O popup é sempre visível ao carregar esta página
+            popupOverlay.style.display = 'flex';
+
+            // --- Funções Auxiliares ---
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function showMessage(message, isError = false) {
+                successMessage.textContent = message;
+                successMessage.style.backgroundColor = isError ? 'rgba(255, 99, 71, 0.1)' : 'rgba(47, 112, 52, 0.1)';
+                successMessage.style.borderColor = isError ? 'rgba(255, 99, 71, 0.3)' : 'rgba(47, 112, 52, 0.3)';
+                successMessage.style.color = isError ? '#D63031' : '#2F7034';
+                successMessage.style.display = 'block';
+            }
+
+            function hideMessage() {
+                successMessage.style.display = 'none';
+            }
+
+            // Função para redirecionar para a página principal do blog
+            function redirectToMainBlog() {
+                // SUBSTITUA AQUI PELA URL DA SUA HOMEPAGE DO BLOG
+                window.location.href = 'https://ecoestatus.blogspot.com/'; 
+            }
+
+            // --- Lógica de Interceptação do Formulário Follow.it (NOVA) ---
+            followitFormNew.addEventListener('submit', function(e) {
+                // O formulário será submetido diretamente para o Follow.it
+                // O 'target="_blank"' no HTML do formulário já cuida de abrir em nova aba.
+                
+                // Marcar que o usuário se subscreveu (para não mostrar o popup novamente)
+                localStorage.setItem('hasSubscribed', 'true');
+
+                // Transiciona o conteúdo do popup e redireciona a página atual
+                initialPopupContent.style.display = 'none';
+                subscribedPopupContent.style.display = 'block';
+                showMessage('🎉 Obrigado por se subscrever! Por favor, finalize a subscrição na nova aba e baixe seu e-book.', false);
+
+                // Redireciona a página atual do popup para o blog principal após um pequeno atraso
+                setTimeout(redirectToMainBlog, 4000); // Dá tempo para o utilizador ver a nova aba
+            });
+
+            // --- Lógica de Rastreamento de Download ---
+            function trackDownload() {
+                console.log('Download do e-book iniciado');
+                
+                // Google Analytics tracking (se disponível)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'download', {
+                        'event_category': 'ebook',
+                        'event_label': 'checklist-conformidade-startups'
+                    });
+                }
+                
+                // Facebook Pixel (se disponível)
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Lead', {
+                        content_name: 'E-book Checklist Conformidade'
+                    });
+                }
+                // Redireciona para o blog principal após o clique no download
+                setTimeout(redirectToMainBlog, 1000); // Redireciona após 1 segundo
+            }
+            // Atribuir a função ao clique do link de download
+            downloadLink.addEventListener('click', trackDownload);
+
+            // --- Lógica para Fechar o Popup ---
+            closePopupButton.onclick = function() {
+                popupOverlay.style.display = 'none';
+                hideMessage();
+                redirectToMainBlog(); // Redireciona para o blog principal ao fechar
+            };
+
+            // Fechar popup clicando fora da caixa
+            popupOverlay.onclick = function(event) {
+                if (event.target === popupOverlay) { // Verifica se o clique foi no overlay e não na caixa do popup
+                    popupOverlay.style.display = 'none';
+                    hideMessage();
+                    redirectToMainBlog(); // Redireciona para o blog principal ao clicar fora
+                }
+            };
+
+            // Fechar popup com tecla ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    popupOverlay.style.display = 'none';
+                    hideMessage();
+                    redirectToMainBlog(); // Redireciona para o blog principal ao pressionar ESC
+                }
+            });
+
+            // Adicionar evento keypress para Enter no campo de email
+            userEmailInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault(); // Impede o comportamento padrão de nova linha
+                    subscribeBtn.click(); // Simula o clique no botão de submeter
+                }
+            });
+
+            // Se o utilizador já se subscreveu, mostra o conteúdo de "já subscrito"
+            if (localStorage.getItem('hasSubscribed')) {
+                initialPopupContent.style.display = 'none';
+                subscribedPopupContent.style.display = 'block';
+                showMessage('Você já está subscrito! Baixe seu e-book.', false);
+            } else {
+                initialPopupContent.style.display = 'block';
+                subscribedPopupContent.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
