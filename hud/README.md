@@ -313,6 +313,10 @@ Edite `config.json`: valores ausentes caem para os padrões de `app/config.py`.
 | `overlay.enabled` | liga/desliga overlay e toasts |
 | `overlay.open_ratio` / `animation_ms` | tamanho (~82%) e suavidade da abertura |
 | `overlay.popup_keys` / `popup_ms` | quais eventos viram toast e por quanto tempo |
+| `sci_fi.enabled` / `globe_arcs` | liga a camada sci-fi e os arcos do globo |
+| `sci_fi.overlay_easing` | curva da abertura do painel (`OutCubic`, `InOutCubic`, `OutBack`, `OutQuad`, `Linear`) |
+| `sci_fi.ticker_enabled` / `ticker_seconds` | ticker de status no rodapé e intervalo |
+| `sci_fi.sound_cues` | tabela de bips (Hz/ms) — só referência, não toca áudio sozinha |
 | `voice.enabled` / `voice.language` | liga toda a voz e define idioma do STT (`pt-BR`) |
 | `voice.tts_url` / `tts_timeout` | endereço do ÚNICO serviço de voz (`:8001/speak`) e seu timeout |
 | `voice.continuous` / `device_index` | escuta contínua e índice do microfone |
@@ -401,6 +405,27 @@ em CUDA 11.8 fixe `ctranslate2==3.24.0`); wake `vosk` ou `openwakeword`
 `:8001/speak` — XTTS clonado por padrão, Kokoro-82M como fallback no
 servidor (`tts_fallback: kokoro`, voz `pf_dora`, Apache-2.0). O header
 `X-Severino-Tts-Engine` diz qual motor falou.
+
+## Camada sci-fi top (dez/2026) — visual Jarvis, sem dependência nova
+
+Nada foi instalado nem testado — instale e teste no PC, um efeito por vez.
+Tudo é reversível por flags em `hud/config.json` → `sci_fi.*` (padrões em
+`app/config.py`); `sci_fi.enabled: false` volta ao visual anterior.
+
+| Efeito | Onde | Como funciona |
+|---|---|---|
+| Arcos animados no globo | `app/web/holo_globe.html` + `holo_globe.py` | Camada `arcs` do Globe.gl (já empacotado): arco ciano→laranja de Petrópolis até o alvo, com dash animado (4 s). Todo `fly_to` desenha o arco; `show_targets()` desenha até 6 alvos sem mover a câmera. Se a versão do Globe.gl não tiver a camada, só os arcos somem — o globo não quebra. |
+| Múltiplos alvos | `severinoTargets()` no JS | Pinos + anéis para vários lugares de uma vez (ex.: notícias do dia). |
+| Anel de escuta | `severinoListen()` no JS + `hud_window.py` | Anel laranja pulsante no globo + “● ESCUTANDO…” enquanto o microfone escuta; desliga sozinho ao fim do comando. |
+| Boot do globo | `holo_globe.html` | Linha de status gira “NÚCLEO ONLINE → GLOBE.GL LOCAL → AGUARDANDO COMANDO”. |
+| Abertura do painel estilo Jarvis | `holo_overlay.py` | Animação começa em 88% do tamanho e desacelera até o fim (`QEasingCurve.OutCubic`, Qt — sem lib nova), com brilho de foco no título. Curva configurável em `sci_fi.overlay_easing`. |
+| Paleta laranja Jarvis | `theme.py` | `ORANGE = #FF6A00` como segundo acento (foco/alerta); o ciano continua sendo a cor principal. `jarvis_extra_stylesheet()` é o QSS extra, usado só pelo overlay. |
+| Ticker de status | `telemetry_bar.py` | Mensagens curtas girando no rodapé a cada `sci_fi.ticker_seconds` (4 s): sistemas online, voz pronta, globo, cache local. `set_status()` trava uma mensagem (ex.: “ESCUTANDO…”). |
+| Bips futuristas | `config.json` → `sci_fi.sound_cues` | Só tabela de frequências/durações (Hz/ms) — referência para o gerador de bip; nenhum áudio novo é tocado por essas chaves sozinhas. O bip atual do wake (880 Hz / 110 ms) continua onde está. |
+
+**Novos comandos de voz:** “mostra as rotas”, “mostra os arcos”, “liga as
+rotas” — desenha as rotas das notícias no globo. O resto continua igual:
+“mostra no globo a notícia” voa até o lugar; “expande o clima” abre o painel.
 
 ## Fase 3 ativa e próximos passos
 
