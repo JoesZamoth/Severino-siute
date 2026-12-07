@@ -53,6 +53,7 @@ QUIPS = {
     "weather_clear": "O termostato da Serra foi ajustado antes do café. Suspeito.",
     "traffic": "Oficialmente dizem que é obra, mas eu sei que estão testando um portal dimensional no quilômetro oitenta.",
     "news": "As manchetes chegaram antes do café; alguém está aquecendo a narrativa.",
+    "arcs": "As rotas estão no globo; até o algoritmo desenhou o caminho antes de você pedir.",
     "market": "Eles acham que a gente não percebeu que isso é só distração para esconder o que estão fazendo nos bastidores.",
     "chat": "Vou tratar disso antes que o algoritmo mude de ideia.",
     "briefing": "O café ainda vai esfriar antes que o algoritmo mude a manchete.",
@@ -459,6 +460,14 @@ _CLOSE_OVERLAY = (
     "fechar painel", "fecha o painel", "fechar overlay", "fecha o overlay",
     "fechar o painel", "sair do painel", "fecha", "fechar", "voltar",
 )
+# Rotas no globo (dez/2026, camada sci-fi): "mostra as rotas", "mostra
+# os arcos", "liga as rotas" — pinos + arcos animados Petrópolis -> cada
+# alvo das notícias, sem mover a câmera (o fly_to continua separado).
+_GLOBE_ARCS = (
+    "mostra as rotas", "mostrar as rotas", "mostra os arcos",
+    "mostrar os arcos", "liga as rotas", "ligar as rotas", "desenha as rotas",
+    "rotas no globo", "arcos no globo", "mapa de rotas",
+)
 # Focar o globo num lugar (dez/2026): "mostra no globo onde fica X",
 # "foca no globo na notícia", "globo no clima de Petrópolis".
 _GLOBE_FOCUS = (
@@ -545,6 +554,8 @@ def classify_intent(text):
     # contém "clima" e "mostra no globo a notícia" contém "notícia".
     if any(norm(word) in value for word in _CLOSE_OVERLAY):
         return "close_overlay", {}
+    if any(norm(hint) in value for hint in _GLOBE_ARCS):
+        return "globe_arcs", {}
     if any(norm(hint) in value for hint in _GLOBE_FOCUS):
         return "globe_focus", {"subject": original}
     # Painéis da mesa tática: "expande o clima", "abre o painel da bolsa".
@@ -795,6 +806,27 @@ class CommandWorker(QThread):
                     "OVERLAY · FECHADO", "HoloOverlay fechado; globo em repouso.",
                     spoken="Painel fechado.", quip=QUIPS["overlay"],
                     overlay={"kind": "", "tab": 0, "close": True})
+            elif intent == "globe_arcs":
+                # Rotas no globo: até 4 alvos das notícias, com lugar
+                # resolvido por título; sem lugar, o globo fica como está.
+                targets = []
+                for item in (self.context.get("news") or {}).get("items", [])[:6]:
+                    if len(targets) >= 4:
+                        break
+                    place = geo_resolver.resolve_for_config(
+                        str(item.get("title", "")), self.config)
+                    if place and place.get("lat") is not None:
+                        targets.append({
+                            "lat": float(place["lat"]),
+                            "lng": float(place.get("lon", place.get("lng", 0))),
+                            "label": str(place.get("name", item.get("source", "ALVO")))[:40],
+                            "level": "info",
+                        })
+                narration = ("Rotas no globo: %d alvos." % len(targets)
+                             if targets else "Sem alvos com lugar para desenhar rotas.")
+                result = self._result(
+                    "globe_arcs", narration, "GLOBO · ROTAS", narration,
+                    spoken=narration, quip=QUIPS["arcs"], arcs=targets)
             elif intent == "globe_focus":
                 # Foca o globo no lugar da notícia/clima: o HUD usa
                 # ``place`` para fly_to() e ``focus`` para abrir o overlay
