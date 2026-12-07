@@ -184,6 +184,19 @@
     "popup_ms": 3200,
     "popup_keys": ["VOZ", "GLOBO", "MAPA", "ALERT", "BOLSA", "NEWS", "LEIS", "CONFIG"]
   },
+  "sci_fi": {
+    "enabled": true,
+    "globe_arcs": true,
+    "arc_animate_ms": 4000,
+    "overlay_easing": "OutCubic",
+    "ticker_enabled": true,
+    "ticker_seconds": 4,
+    "sound_cues": {
+      "wake": [880, 110],
+      "success": [1320, 90],
+      "alert": [660, 180]
+    }
+  },
   "voice": {
     "enabled": true,
     "language": "pt-BR",

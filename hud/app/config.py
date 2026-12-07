@@ -193,6 +193,25 @@ DEFAULTS = {
             "VOZ", "GLOBO", "MAPA", "ALERT", "BOLSA", "NEWS", "LEIS", "CONFIG"
         ],
     },
+    # Camada sci-fi top (dez/2026): tudo reversível por flag; desligar
+    # "enabled" volta ao visual anterior (arcos somem, easing vira Linear
+    # no fallback, ticker para). Nenhuma flag aqui instala dependência.
+    "sci_fi": {
+        "enabled": True,
+        "globe_arcs": True,
+        "arc_animate_ms": 4000,
+        "overlay_easing": "OutCubic",
+        "ticker_enabled": True,
+        "ticker_seconds": 4,
+        # Bips futuristas (Hz, ms) — só referência de config: o bip atual
+        # do wake (880 Hz / 110 ms) continua onde está; nenhum áudio novo
+        # é gerado por estas chaves sozinhas.
+        "sound_cues": {
+            "wake": [880, 110],
+            "success": [1320, 90],
+            "alert": [660, 180],
+        },
+    },
     "voice": {
         "enabled": True,
         "language": "pt-BR",

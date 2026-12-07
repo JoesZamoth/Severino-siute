@@ -67,6 +67,8 @@ class HoloGlobe(QWidget):
         super().__init__(parent)
         self.config = config
         self._last = {}
+        self._targets = []
+        self._listening = False
         self._ready = False
         self._pending = None
         self._pending_reset = False
@@ -128,6 +130,10 @@ class HoloGlobe(QWidget):
             self._inject(*pending)
         if self._ready:
             self.set_active(self._wanted_active)
+            if self._targets:
+                self.show_targets(self._targets)
+            if self._listening:
+                self.set_listening(True)
 
     def _inject(self, lat, lon, label, details, level):
         if self.view is None:
@@ -136,6 +142,41 @@ class HoloGlobe(QWidget):
             [float(lat), float(lon), str(label), str(details), str(level)],
             ensure_ascii=False)
         self.view.page().runJavaScript("window.severinoFly && window.severinoFly(...%s);" % args)
+
+    def show_targets(self, targets):
+        """Pinos + arcos animados Petrópolis -> cada alvo, sem mover a câmera.
+
+        ``targets``: lista de ``{"lat", "lon"/"lng", "label", "level"}``.
+        Desligado quando ``sci_fi.globe_arcs`` é False (só o fly_to vale).
+        """
+        cleaned = []
+        for item in (targets or [])[:6]:
+            if not isinstance(item, dict):
+                continue
+            try:
+                cleaned.append({
+                    "lat": float(item.get("lat", 0)),
+                    "lng": float(item.get("lng", item.get("lon", 0))),
+                    "label": str(item.get("label", "ALVO"))[:40],
+                    "level": str(item.get("level", "info")).lower(),
+                })
+            except (TypeError, ValueError):
+                continue
+        self._targets = cleaned
+        if not bool(self.config.get("sci_fi.globe_arcs", True)):
+            return
+        if self.view is not None and self._ready:
+            args = json.dumps(cleaned, ensure_ascii=False)
+            self.view.page().runJavaScript(
+                "window.severinoTargets && window.severinoTargets(%s);" % args)
+
+    def set_listening(self, active=True):
+        """Anel laranja pulsante no globo enquanto o microfone escuta."""
+        self._listening = bool(active)
+        if self.view is not None and self._ready:
+            self.view.page().runJavaScript(
+                "window.severinoListen && window.severinoListen(%s);"
+                % ("true" if active else "false"))
 
     def fly_to(self, lat, lon, label="", details="", alert_level="info"):
         """Gira/aproxima a câmera até (lat, lon) e mostra pino + tooltip."""
@@ -161,6 +202,7 @@ class HoloGlobe(QWidget):
     def reset(self):
         """Volta ao estado inicial: sem alvo, câmera em Petrópolis e rotação padrão."""
         self._last = {}
+        self._targets = []
         self._pending = None
         if self.view is None:
             self.placeholder.reset()
@@ -189,7 +231,10 @@ class HoloGlobe(QWidget):
         if self.view is None and hasattr(self.placeholder, "describe"):
             return self.placeholder.describe()
         if not self._last:
-            return ["HOLO GLOBE 2.5D · GLOBE.GL LOCAL · AGUARDANDO ALVO"]
+            lines = ["HOLO GLOBE 2.5D · GLOBE.GL LOCAL · AGUARDANDO ALVO"]
+            if self._targets:
+                lines.append("%d ALVOS COM ARCO · BASE PETRÓPOLIS" % len(self._targets))
+            return lines
         return ["HOLO GLOBE · ALVO %s · LAT %.4f · LON %.4f · %s" % (
             self._last["label"], self._last["lat"], self._last["lng"],
             self._last["details"][:120])]

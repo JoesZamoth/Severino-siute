@@ -18,6 +18,7 @@ GLASS_COLOR = QColor(8, 22, 34, 184)
 CYAN = "#00F3FF"
 GREEN = "#00FF88"
 AMBER = "#FFAA00"
+ORANGE = "#FF6A00"  # Laranja Jarvis: segundo acento, só para foco/alerta.
 RED = "#FF2A55"
 TEXT = "#C8E6F2"
 MUTED = "#6E93A8"
@@ -85,6 +86,21 @@ def status_color(level):
         "crit": RED,
         "muted": MUTED,
     }.get(level, TEXT)
+
+
+def jarvis_extra_stylesheet():
+    """QSS extra da camada sci-fi (dez/2026), opt-in por quem importa.
+
+    Não muda o ``stylesheet()`` base: só adiciona cantos chanfrados com
+    acento laranja nos toasts/overlay e um brilho de foco. O HoloOverlay
+    concatena este retorno ao seu próprio stylesheet; nada mais o usa
+    hoje, então desligar é só não importar.
+    """
+    sheet = """
+    QWidget#jarvisFocus { border: 1px solid %s; }
+    QPushButton#cardCollapse:hover { border-color: %s; color: %s; }
+    """ % (ORANGE, ORANGE, ORANGE)
+    return ui_scale.patch_stylesheet(sheet)
 
 
 def stylesheet():

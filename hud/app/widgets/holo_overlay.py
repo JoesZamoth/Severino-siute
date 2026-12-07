@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 from PySide6.QtCore import (
-    QEvent, QObject, QPropertyAnimation, QRect, QTimer, QUrl, Qt, Signal,
+    QEasingCurve, QEvent, QObject, QPropertyAnimation, QRect, QTimer, QUrl, Qt, Signal,
 )
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
@@ -23,9 +23,19 @@ from PySide6.QtWidgets import (
 )
 
 from ..isolation import web_profile
-from ..theme import AMBER, CYAN, GREEN, MUTED, RED, mono, status_color
+from ..theme import AMBER, CYAN, GREEN, MUTED, RED, jarvis_extra_stylesheet, mono, status_color
 from .cards import HudCard
-from .effects import apply_glow
+from .effects import apply_glow, pulse_glow
+
+# Curvas de easing por nome (config sci_fi.overlay_easing); nome inválido
+# cai para Linear — nunca derruba a abertura do overlay.
+_EASING_BY_NAME = {
+    "Linear": QEasingCurve.Linear,
+    "OutCubic": QEasingCurve.OutCubic,
+    "InOutCubic": QEasingCurve.InOutCubic,
+    "OutBack": QEasingCurve.OutBack,
+    "OutQuad": QEasingCurve.OutQuad,
+}
 
 
 def _json_default(value):
@@ -238,7 +248,7 @@ class HoloOverlay(QWidget):
             QTabBar::tab:selected{color:#00F3FF;border-bottom:2px solid #00F3FF}
             QPushButton{background:#0A1424;color:#00F3FF;border:1px solid #17405A;
               padding:5px 10px;font-family:'JetBrains Mono';font-size:9px}
-        """)
+        """ + jarvis_extra_stylesheet())
 
         header = QHBoxLayout()
         header.setContentsMargins(16, 10, 16, 6)
@@ -441,15 +451,24 @@ class HoloOverlay(QWidget):
         width = max(360, min(520, int(parent.width() * ratio)))
         height = max(320, int(parent.height()) - 36)
         target = self.parent_geometry(width, height)
-        start = self.parent_geometry(int(width * 0.94), int(height * 0.94))
+        # Abertura estilo Jarvis (dez/2026): começa em 88% do tamanho e
+        # desacelera até o fim (OutCubic), em vez de crescer linear.
+        start = self.parent_geometry(int(width * 0.88), int(height * 0.88))
         self.setGeometry(start)
         if self._animation is not None:
             self._animation.stop()
         self._animation = QPropertyAnimation(self, b"geometry", self)
         self._animation.setDuration(int(self._cfg("overlay.animation_ms", 240)))
+        easing = _EASING_BY_NAME.get(
+            str(self._cfg("sci_fi.overlay_easing", "OutCubic")), QEasingCurve.Linear)
+        if not bool(self._cfg("sci_fi.enabled", True)):
+            easing = QEasingCurve.Linear
+        self._animation.setEasingCurve(QEasingCurve(easing))
         self._animation.setStartValue(start)
         self._animation.setEndValue(target)
         self._animation.start()
+        # Brilho de foco no título enquanto o painel abre.
+        pulse_glow(self.title_label, CYAN, blur=16, alpha=180)
 
     def parent_geometry(self, width, height):
         parent = self.parentWidget()
