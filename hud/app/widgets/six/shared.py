@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 from ...theme import CYAN, GREEN, MUTED, RED, TEXT, mono
 
 
-def hlabel(text="", size=8, color=TEXT, bold=False, wrap=False):
+def hlabel(text="", size=10, color=TEXT, bold=False, wrap=False):
     item = QLabel(text)
     item.setFont(mono(size, bold))
     item.setStyleSheet("color: %s; background: transparent;" % color)
@@ -30,7 +30,7 @@ class StatusPill(QLabel):
 
     def __init__(self, text="", color=CYAN, parent=None):
         super().__init__(text, parent)
-        self.setFont(mono(7, True))
+        self.setFont(mono(9, True))
         self.set_status(text, color)
 
     def set_status(self, text, color=CYAN):
@@ -56,7 +56,7 @@ class TaskRow(QWidget):
         self.check.setChecked(bool(task.get("done")))
         self.check.setToolTip("Concluir / reabrir")
         self.check.stateChanged.connect(self._on_state)
-        self.text = hlabel(str(task.get("text", ""))[:120], 8,
+        self.text = hlabel(str(task.get("text", ""))[:120], 10,
                            MUTED if task.get("done") else TEXT, wrap=True)
         self.text.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         self.remove = QPushButton("×")
@@ -104,7 +104,7 @@ class PosterTile(QFrame):
         layout.addWidget(self.poster, 0, Qt.AlignTop)
 
         info = QLabel()
-        info.setFont(mono(7))
+        info.setFont(mono(9))
         info.setWordWrap(True)
         title = str(item.get("title", "sem título"))[:52]
         rating = item.get("rating") or 0
