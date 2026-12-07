@@ -44,16 +44,16 @@ class HudCard(QFrame):
         self.collapse_button.setFixedSize(ui_scale.px(22), ui_scale.px(18))
         self.collapse_button.clicked.connect(self.toggle_collapsed)
         self.body = QVBoxLayout(self)
-        self.body.setContentsMargins(12, 36, 12, 10)
+        self.body.setContentsMargins(12, 44, 12, 10)
         self.body.setSpacing(4)
 
         self.title_label = QLabel(title, self)
-        self.title_label.setFont(display(10, True))
+        self.title_label.setFont(display(13, True))
         self.title_label.setWordWrap(True)
         self.title_label.setStyleSheet("color: %s; background: transparent;" % self.accent.name())
         self.title_label.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.subtitle_label = QLabel(subtitle, self)
-        self.subtitle_label.setFont(mono(7))
+        self.subtitle_label.setFont(mono(9))
         self.subtitle_label.setWordWrap(True)
         self.subtitle_label.setStyleSheet("color: %s; background: transparent;" % MUTED)
         self.subtitle_label.setAttribute(Qt.WA_TransparentForMouseEvents, True)
@@ -75,9 +75,9 @@ class HudCard(QFrame):
             ui_scale.px(5))
         text_width = max(ui_scale.px(10), self.width() - ui_scale.px(44))
         self.title_label.setGeometry(inset, title_y, text_width,
-                                     ui_scale.px(20))
-        self.subtitle_label.setGeometry(inset, ui_scale.px(23), text_width,
-                                        ui_scale.px(12))
+                                     ui_scale.px(26))
+        self.subtitle_label.setGeometry(inset, ui_scale.px(30), text_width,
+                                        ui_scale.px(16))
 
     def set_ui_scale(self, _scale):
         self._place_header()
