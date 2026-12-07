@@ -57,6 +57,14 @@ logging.basicConfig(
 )
 
 MODEL_NAME = os.getenv("SEVERINO_TTS_MODEL", "tts_models/multilingual/multi-dataset/xtts_v2")
+# Motor de TTS (dez/2026): ``xtts`` (padrão, voz clonada) ou ``kokoro``
+# (fallback/principal alternativo, Apache-2.0, voz pronta pt-BR).
+# ``SEVERINO_TTS_FALLBACK=kokoro`` usa o Kokoro só quando o XTTS falha
+# ou o WAV de referência some — nunca troca de voz no meio de uma frase
+# sem registrar. XTTS v2 é CPML (não comercial); ver tts_kokoro.py.
+TTS_ENGINE = os.getenv("SEVERINO_TTS_ENGINE", "xtts").strip().lower()
+TTS_FALLBACK = os.getenv("SEVERINO_TTS_FALLBACK", "kokoro").strip().lower()
+KOKORO_VOICE = os.getenv("SEVERINO_TTS_KOKORO_VOICE", "pf_dora").strip() or "pf_dora"
 LANGUAGE = os.getenv("SEVERINO_LANGUAGE", "pt")
 DEFAULT_SPEAKER_WAV = SERVICE_DIR.parent / "assets" / "severino_ref.wav"
 SPEAKER_WAV = Path(
@@ -167,6 +175,9 @@ def load_model() -> None:
             "fp16": applied_fp16,
             "error": None,
             "tts": tts,
+            "tts_engine": TTS_ENGINE,
+            "tts_fallback": TTS_FALLBACK,
+            "kokoro_voice": KOKORO_VOICE,
         }
     )
     LOGGER.info("Modelo pronto. device=%s fp16=%s", device, applied_fp16)
@@ -231,6 +242,31 @@ def synthesize(text: str) -> bytes:
     return payload
 
 
+def synthesize_with_fallback(text: str) -> tuple[bytes, str]:
+    """Síntese com fallback (dez/2026). Devolve (wav, motor_usado).
+
+    - ``SEVERINO_TTS_ENGINE=kokoro``: usa Kokoro-82M direto (voz pronta
+      pt-BR, Apache-2.0). Útil para uso comercial ou quando o XTTS falha.
+    - Padrão (``xtts``): tenta o XTTS clonado; se falhar e
+      ``SEVERINO_TTS_FALLBACK=kokoro``, usa o Kokoro e registra qual
+      motor falou — a HUD mostra o motor no log, sem trocar de voz em
+      silêncio. Sem fallback disponível, a exceção original é relançada.
+    """
+    if TTS_ENGINE == "kokoro":
+        from .tts_kokoro import synthesize_kokoro
+
+        return synthesize_kokoro(text, voice=KOKORO_VOICE, speed=TTS_SPEED), "kokoro"
+    try:
+        return synthesize(text), "xtts"
+    except Exception as exc:
+        if TTS_FALLBACK != "kokoro":
+            raise
+        LOGGER.warning("XTTS falhou (%s); usando fallback Kokoro.", exc)
+        from .tts_kokoro import synthesize_kokoro
+
+        return synthesize_kokoro(text, voice=KOKORO_VOICE, speed=TTS_SPEED), "kokoro"
+
+
 # ---------------------------------------------------------------------------
 # Aplicação FastAPI
 # ---------------------------------------------------------------------------
@@ -278,6 +314,9 @@ def health() -> Dict[str, Any]:
     return {
         "status": "ok" if _STATE["ready"] else "unavailable",
         "model": MODEL_NAME,
+        "tts_engine": TTS_ENGINE,
+        "tts_fallback": TTS_FALLBACK,
+        "kokoro_voice": KOKORO_VOICE,
         "device": _STATE["device"],
         "fp16": _STATE["fp16"],
         "language": LANGUAGE,
@@ -299,20 +338,23 @@ def speak(request: SpeakRequest) -> Response:
     if not text:
         raise HTTPException(status_code=422, detail="O campo 'text' não pode ser vazio.")
 
-    if not _STATE["ready"] or _STATE.get("tts") is None:
-        detail = _STATE["error"] or "Modelo TTS ainda não foi carregado."
-        raise HTTPException(status_code=503, detail=detail)
+    # Com SEVERINO_TTS_ENGINE=kokoro, o Kokoro não precisa do XTTS nem
+    # do WAV de referência: o 503 abaixo só vale para o caminho XTTS.
+    if TTS_ENGINE != "kokoro":
+        if not _STATE["ready"] or _STATE.get("tts") is None:
+            detail = _STATE["error"] or "Modelo TTS ainda não foi carregado."
+            raise HTTPException(status_code=503, detail=detail)
 
-    if not SPEAKER_WAV.is_file():
-        raise HTTPException(
-            status_code=503,
-            detail=f"Áudio de referência ausente: {SPEAKER_WAV}",
-        )
+        if not SPEAKER_WAV.is_file():
+            raise HTTPException(
+                status_code=503,
+                detail=f"Áudio de referência ausente: {SPEAKER_WAV}",
+            )
 
     try:
         with _MODEL_LOCK:
             cache_hit = _cache_key(text) in _SPEAK_CACHE
-            audio = synthesize(text)
+            audio, engine_used = synthesize_with_fallback(text)
     except Exception as exc:
         LOGGER.exception("Falha na síntese de voz")
         raise HTTPException(status_code=500, detail=f"Falha ao gerar áudio: {exc}") from exc
@@ -327,5 +369,6 @@ def speak(request: SpeakRequest) -> Response:
             "X-Severino-Fp16": str(_STATE["fp16"]).lower(),
             "X-Severino-Speed": str(TTS_SPEED),
             "X-Severino-Cache": "hit" if cache_hit else "miss",
+            "X-Severino-Tts-Engine": engine_used,
         },
     )
